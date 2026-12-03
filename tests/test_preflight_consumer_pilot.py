@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,6 +69,64 @@ def tree_digest(root: Path) -> dict[str, str]:
         for path in sorted(root.rglob("*"))
         if path.is_file() and ".git" not in path.parts
     }
+
+
+class ReleaseTagTest(unittest.TestCase):
+    def test_prerelease_identifiers_preserve_strict_semver(self) -> None:
+        for ref in (
+            "v0.0.0",
+            "v1.2.3-0",
+            "v1.2.3-123",
+            "v1.2.3-rc.1",
+            "v1.2.3-00a",
+            "v1.2.3-01-",
+            "v1.2.3---.0.A9-",
+        ):
+            with self.subTest(valid=ref):
+                self.assertIsNotNone(PREFLIGHT.RELEASE_TAG.fullmatch(ref))
+        for ref in (
+            "1.2.3",
+            "v01.2.3",
+            "v1.02.3",
+            "v1.2.03",
+            "v1.2.3-01",
+            "v1.2.3-rc.01",
+            "v1.2.3-",
+            "v1.2.3-rc..1",
+            "v1.2.3-rc.",
+            "v1.2.3-rc_1",
+            "v1.2.3+build",
+            "v1.2.3-rc.1\n",
+        ):
+            with self.subTest(invalid=ref):
+                self.assertIsNone(PREFLIGHT.RELEASE_TAG.fullmatch(ref))
+
+    def test_repeated_hyphen_identifiers_reject_promptly(self) -> None:
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "from pathlib import Path\n"
+                "from scripts.preflight_consumer_pilot import "
+                "PreflightError, release_binding\n"
+                "try:\n"
+                "    release_binding(Path('.'), Path('.'), "
+                "'v0.0.0-0.' + '--.' * 32 + '!')\n"
+                "except PreflightError as error:\n"
+                "    print(error)\n"
+                "else:\n"
+                "    raise AssertionError('invalid release ref was accepted')\n",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(
+            "expected ref must be a strict v-prefixed release tag\n", result.stdout
+        )
 
 
 class ConsumerPilotPreflightTest(unittest.TestCase):
