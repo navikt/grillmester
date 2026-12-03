@@ -33,10 +33,11 @@ SETTINGS_PATH = ".github/copilot/settings.json"
 AGENT_ROOTS = (".github/agents", ".claude/agents")
 SKILL_ROOTS = (".github/skills", ".agents/skills", ".claude/skills")
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
+# Split nonnumeric identifiers at their first letter or hyphen, without ambiguity.
 RELEASE_TAG = re.compile(
     r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-    r"(?:-(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)"
-    r"(?:\.(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*)?$"
+    r"(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+    r"(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?$"
 )
 HOVMESTER_CALLER = re.compile(
     r"^(?P<indent>\s*)uses:\s*(?P<quote>[\"']?)"
