@@ -33,10 +33,13 @@ A README example can name a consumer. For an archive, check whether a
 later transfer or retirement decision supersedes an old owner declaration.
 
 Record the evidence for maintained, shared, externally maintained and
-unresolved repositories. Keep access-only candidates visible. Surface an
-independently verified urgent exposure even while its maintainer is being
-resolved. Count source alerts only for the stated ownership scope. Preserve
-archives and search, permission or pagination gaps. When using a team
+unresolved repositories. List access-only and other unconfirmed candidates
+for the team to clarify, and leave their alerts out of the ranking and
+totals. Surface an independently verified urgent exposure even while its
+maintainer is being resolved. Count source alerts only for the stated
+ownership scope. Note archived repositories in one line of the coverage
+reconciliation unless the user asks for them. Preserve search, permission
+and pagination gaps. When using a team
 catalog, show which entries agree, which depend on the catalog alone,
 and which supported additions or conflicts the team could use to update it.
 

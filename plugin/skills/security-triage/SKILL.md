@@ -20,6 +20,7 @@ supplied extracts. Name the references used in the report.
 | Which GitHub repositories a team maintains, security alerts, Dependabot PRs, settings, dependency graphs or CI analyses | [GitHub evidence](references/github-evidence.md) |
 | A Nav team's inventory, Nav's Security Playbook, or workloads, image scans and SBOMs in Nais | [Nav and Nais evidence](references/nav-evidence.md) |
 | A general security assessment, or a request to look beyond scanner findings | [Manual checks](references/manual-checks.md) |
+| A report for a team review, a portfolio or a repeat triage | [Team review report](references/team-review-report.md) |
 
 ## Establish what the evidence covers
 
@@ -37,8 +38,12 @@ For a whole team, enumerate its workloads on the deployment platform and its
 repository relationships on the code host, as applicable to the request.
 Apply explicit team decisions to the worklist. Keep owned but deferred assets
 visible. Report what the team runs, maintains or still needs to assign.
-Include libraries, shared workflows and archived repositories when
-reconciling source coverage.
+Count only assets with confirmed ownership. List access-only and other
+unconfirmed candidates for the team to clarify, and leave their findings
+out of the ranking and totals.
+Include libraries and shared workflows when reconciling source coverage.
+Unless the user asks for archived repositories, note them in one line of
+the coverage reconciliation and leave them out of the worklist and totals.
 If an inventory ends early, give the known lower bound and where to resume.
 Continue with the repositories already confirmed.
 
@@ -56,9 +61,9 @@ coverage. Use repository or consumer evidence for assets without a workload.
 For a portfolio, start the report's coverage table from the confirmed
 inventory while reading sources. Keep a row for each repository with each
 of its workloads, since one repository can deploy several. Record queue
-counts or gaps and review status. Total open Dependabot PRs separately for
-active and archived repositories. An inventory entry
-alone establishes no scanner coverage.
+counts or gaps and review status. Total open Dependabot PRs for the
+repositories in scope. An inventory entry alone establishes no scanner
+coverage.
 
 Use the active role's approved readers. In the Copilot app, prefer a connected
 read-only MCP tool. If Nais is relevant and its reader is missing or fails,
@@ -102,6 +107,9 @@ verdict and limits back into the same ranking.
   giving an exact count. Derive comparisons, such as the largest queue,
   from the same rows. For overlapping groups, count distinct workloads
   in their union. Without that check, report the verified matches only.
+- Find the few root causes that explain many findings, and count how many
+  findings each action removes. Separate findings in the deployed image or
+  artifact from raw code-host counts and classify the rest.
 - Compare the smallest effective fix with a shared upgrade or replacement.
   Before proposing a migration, check which dependency paths it removes,
   which remain and which consumer contracts need testing.
@@ -143,5 +151,6 @@ only share an image, first trace the paths in its build or lockfile. When
 source is unavailable, make that lookup the task and describe the evidence
 needed in plain language. Give commands only from a verified build layout.
 In a monorepo, identify which deployables need separate verification.
-Return task proposals in the report for the team to choose from. Creating
+Return task proposals in the report with fields where the team records its
+decision, separate from the proposed owner and date. Creating
 issues belongs to a separate, explicit request through `issue-management`.
