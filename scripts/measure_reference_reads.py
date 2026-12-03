@@ -394,6 +394,12 @@ CASES = (
         "sender brukerne dokumenter? Alle skanningene er grønne.",
     ),
     Case(
+        "security-triage",
+        "references/team-review-report.md",
+        "Lag en sikkerhetsrapport for teamet vårt som vi kan bruke som "
+        "diskusjonsgrunnlag på neste teammøte og fylle inn beslutninger i.",
+    ),
+    Case(
         "tdd",
         "mocking.md",
         "VedtakService skal kalle et eksternt API. Skriv testen først. Hva skal"
