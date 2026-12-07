@@ -11,7 +11,7 @@ Designere bør koble til Figma og Aksel. Utviklere kobler til Aksel når de bygg
 | Server | Koble til når | Uten den |
 | :--- | :--- | :--- |
 | Figma | Designer-agenten skal lese eller lage Figma-skisser | Agenten lager et utkast, og Figma-fila står urørt |
-| Aksel | du vil ha oppslag i komponenter, props, tokens og ikoner | Agenten henter det samme fra [aksel.nav.no](https://aksel.nav.no). Målingene våre viser ikke bedre resultat med serveren |
+| Aksel | du vil ha oppslag i komponenter, props, tokens og ikoner | Agenten henter det samme fra [aksel.nav.no](https://aksel.nav.no) |
 | Nais | du kjører `/security-triage`, eller agenten skal lese fra Nais | Sikkerhetstriagen sier hvilke arbeidslaster som ikke er sjekket |
 | Playwright | klienten mangler nettleserfane, som Copilot CLI | Trengs ikke i Copilot-appen |
 
