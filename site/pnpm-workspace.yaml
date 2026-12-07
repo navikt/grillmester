@@ -1,0 +1,11 @@
+minimumReleaseAge: 4320
+blockExoticSubdeps: true
+
+# VitePress 1 pins Vite 5, which has open dev-server advisories. Vite 7 is the
+# newest major that still builds VitePress 1 pages.
+overrides:
+  vitepress>vite: "^7.3.7"
+  "@vitejs/plugin-vue>vite": "^7.3.7"
+
+allowBuilds:
+  esbuild: true
