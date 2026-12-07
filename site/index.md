@@ -2,8 +2,8 @@
 layout: home
 hero:
   name: Grillmester
-  text: Et agentteam for GitHub Copilot
-  tagline: "Grillmester er en plugin med tre agenter: én for design, én for utvikling og én for produktarbeid. Her står det hvordan du setter dem opp i Copilot-appen."
+  text: Et agentteam for produktteam i Nav
+  tagline: "En plugin for GitHub Copilot med agenter for design, utvikling og produktarbeid, og skills for blant annet Aksel, Nais og klarspråk. Her står det hvordan du setter den opp i Copilot-appen."
   actions:
     - theme: brand
       text: Jeg er designer

@@ -4,7 +4,7 @@
   <img src="docs/assets/grillmester-hero.jpg" alt="En retro robotgrillmester ved en kullgrill i et norsk landskap" width="100%">
 </p>
 
-Grillmester er et agentteam for GitHub Copilot: én hovedagent for utvikling, egne innganger for design og produktarbeid, tre interne roller og 30 skills. Tilgang og tillatt bruk styres av Navs gjeldende policy.
+Grillmester er et agentteam for GitHub Copilot, tilpasset arbeid i produktteam i Nav: én hovedagent for utvikling, egne innganger for design og produktarbeid, tre interne roller og 30 skills, blant annet for Aksel, Nais og klarspråk.
 
 ## Kom i gang
 
