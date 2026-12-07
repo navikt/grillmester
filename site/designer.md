@@ -7,9 +7,7 @@ Designer-agenten åpner appen din i en nettleserfane ved siden av samtalen. Du p
 Gjør først [Sett opp Copilot-appen](/oppsett). Som designer trenger du dette i tillegg:
 
 - Node.js 18 eller nyere, som agenten bruker for å starte apper. Installer gjeldende LTS-versjon fra [nodejs.org](https://nodejs.org), og start Copilot-appen på nytt etterpå.
-- [Figma-serveren](/mcp#figma), som lar agenten lese og lage Figma-skisser.
-
-Figma er en MCP-server. [MCP-servere](/mcp#koble-til-en-server-i-copilot-appen) viser steg for steg hvordan du legger den til i appen.
+- Innlogging hos Figma. [Figma-serveren](/mcp#figma), som lar agenten lese og lage Figma-skisser, følger med Grillmester. Figma ber deg logge inn og godkjenne tilgangen første gang.
 
 ## Første økt
 

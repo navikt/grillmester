@@ -12,7 +12,7 @@ Kan appen ikke startes, tilbyr agenten å bygge en liten Aksel-app av delen du p
 
 ## Designer-agenten finner ikke Figma
 
-Sjekk at [Figma-serveren](/mcp#figma) står under **Installed**. Viser appen Figma som tilkoblet, velger du Figma-integrasjonen i meldingen og prøver igjen.
+Sjekk at [Figma-serveren](/mcp#figma) står under **Installed** og er slått på. Står den ikke der, velger du **Update** ved Grillmester under **Plugins**. Viser appen Figma som tilkoblet, velger du Figma-integrasjonen i meldingen og prøver igjen.
 
 ## En skill mangler eller er utdatert
 
