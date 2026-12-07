@@ -635,7 +635,7 @@ GUARDRAILS: tuple[Guardrail, ...] = (
     ),
     Guardrail(
         "autoupdate-reviewed-channel",
-        ("README.md", "docs/installation.md"),
+        ("docs/installation.md",),
         (
             '"repo": "navikt/grillmester"',
             '"ref": "marketplace"',

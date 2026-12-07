@@ -8,69 +8,25 @@ Grillmester er et agentteam for GitHub Copilot, tilpasset arbeid i produktteam i
 
 ## Kom i gang
 
-Første gang? Følg [oppsettet steg for steg](https://navikt.github.io/grillmester/) for designere og utviklere.
+Følg [oppsettsguiden](https://navikt.github.io/grillmester/). Den tar deg gjennom GitHub-tilgang, lisens, Copilot-appen, sandkasse og MCP-servere, med egne sider for designere og utviklere.
+
+Har du Copilot fra før, kan du installere Grillmester direkte.
 
 ### Copilot app
-
-Copilot app bruker sin native pluginflyt:
 
 1. [Legg til Grillmester-markedsplassen](https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Fmarketplace%2Fadd%3Fsource%3Dnavikt%252Fgrillmester)
 2. [Installer Grillmester](https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Finstall%3Fsource%3Dgrillmester%2540grillmester)
 
-Lenkene åpner **Customize → Plugins** med ferdig utfylt verdi; ingenting
-installeres før du bekrefter. Oppdater pluginen med **Update** under
-**Customize → Plugins**; automatisk oppdatering nedenfor gjelder CLI. Se
-[appdetaljer](docs/installation.md#copilot-app). App-lenken følger repoets
-default branch; bruk Copilot CLI med en reviewet versjonstagg når pinning er
-påkrevd.
-
-Bruk `/app-sandbox-setup` for manuelt sandbox-oppsett i Copilot app på macOS med plan, bekreftelse, verify og rollback.
-
-Kjørende apper vises i Copilot-appens nettleserfane. Designeren peker med
-**Pick & Polish** (⌘⇧C) og skriver ønsket i samtalen, og forslag lages i en eid
-kopi av appen med ekte komponenter. En ny idé uten app bygges som en liten Aksel-app
-på samme måte. Bruk demoer med syntetiske data, fordi sidens tekst, HTML og adresse
-går til modellen. Demoer krever Node.js på appens `PATH`. Se
-[designflyten](plugin/skills/design-prototype/references/application-opening.md).
+Lenkene åpner **Customize → Plugins** med ferdig utfylt verdi. Ingenting installeres før du bekrefter.
 
 ### Copilot CLI
-
-Installer Grillmester fra Copilot CLI sin pluginmarkedsplass:
 
 ```bash
 copilot plugin marketplace add navikt/grillmester#marketplace
 copilot plugin install grillmester@grillmester
 ```
 
-### Automatisk oppdatering i Copilot CLI
-
-Legg dette til i `~/.copilot/settings.json`. Behold eksisterende innstillinger,
-og slå sammen feltene hvis de allerede finnes:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "grillmester": {
-      "source": {
-        "source": "github",
-        "repo": "navikt/grillmester",
-        "ref": "marketplace"
-      },
-      "autoUpdate": true
-    }
-  },
-  "enabledPlugins": {
-    "grillmester@grillmester": true
-  }
-}
-```
-
-Copilot sjekker etter pluginoppdateringer ved starten av en ny sesjon i en
-mappe du har gitt tillit. Marketplace-kanalen oppdateres bare til gjennomgått
-plugininnhold. Automatisk oppdatering må være tillatt globalt; CI,
-`--no-auto-update` og `COPILOT_AUTO_UPDATE=false` hindrer oppdateringen.
-Se [oppsett og detaljer](docs/installation.md#valgfritt-automatisk-oppdatering-i-copilot-cli)
-eller [manuell oppdatering, pinning og rollback](docs/installation.md#oppdatere-og-rulle-tilbake).
+Oppdatering, automatisk oppdatering i CLI og pinning står i [installasjonsguiden](docs/installation.md).
 
 ## Velg agent
 
@@ -98,7 +54,7 @@ overlapp og kollisjoner](docs/repository-context.md#samspill-med-naviktcopilot) 
 
 ## Dokumentasjon
 
-- **Komme i gang:** [Oppsett steg for steg](https://navikt.github.io/grillmester/)
+- **Komme i gang:** [Oppsettsguide for designere og utviklere](https://navikt.github.io/grillmester/)
 - **Installere:** [Pluginoppsett, oppdatering og pinning](docs/installation.md)
 - **Bruke agentteamet:** [Agenter og skills](docs/agents-and-skills.md) · [valgfritt MCP-oppsett](docs/mcp-setup.md)
 - **Forstå og bidra:** [Repo-kontekst](docs/repository-context.md) · [utvikling](docs/development.md)
