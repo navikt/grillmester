@@ -25,7 +25,7 @@ class AgentpakkeManifestGenerationTest(unittest.TestCase):
         shutil.copytree(
             ROOT,
             root,
-            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
+            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", "node_modules"),
         )
         return temporary, root
 

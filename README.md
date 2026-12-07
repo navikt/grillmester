@@ -4,9 +4,11 @@
   <img src="docs/assets/grillmester-hero.jpg" alt="En retro robotgrillmester ved en kullgrill i et norsk landskap" width="100%">
 </p>
 
-Grillmester er Navs plugin for GitHub Copilot: én hovedagent for utvikling, egne innganger for design og produktarbeid, tre interne roller og 30 skills. Tilgang og tillatt bruk styres av Navs gjeldende policy.
+Grillmester er et agentteam for GitHub Copilot: én hovedagent for utvikling, egne innganger for design og produktarbeid, tre interne roller og 30 skills. Tilgang og tillatt bruk styres av Navs gjeldende policy.
 
 ## Kom i gang
+
+Første gang? Følg [oppsettet steg for steg](https://navikt.github.io/grillmester/) for designere og utviklere.
 
 ### Copilot app
 
@@ -96,6 +98,7 @@ overlapp og kollisjoner](docs/repository-context.md#samspill-med-naviktcopilot) 
 
 ## Dokumentasjon
 
+- **Komme i gang:** [Oppsett steg for steg](https://navikt.github.io/grillmester/)
 - **Installere:** [Pluginoppsett, oppdatering og pinning](docs/installation.md)
 - **Bruke agentteamet:** [Agenter og skills](docs/agents-and-skills.md) · [valgfritt MCP-oppsett](docs/mcp-setup.md)
 - **Forstå og bidra:** [Repo-kontekst](docs/repository-context.md) · [utvikling](docs/development.md)

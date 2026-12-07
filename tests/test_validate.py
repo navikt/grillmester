@@ -39,7 +39,7 @@ class PackageValidationTest(unittest.TestCase):
         shutil.copytree(
             ROOT,
             self.root,
-            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
+            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", "node_modules"),
         )
 
     def test_projection_loader_supports_standard_import_time_introspection(
@@ -515,6 +515,15 @@ class PackageValidationTest(unittest.TestCase):
             encoding="utf-8",
         )
         self.assert_error("looks like a national ID")
+
+    def test_installed_dependencies_are_not_scanned_for_national_ids(self) -> None:
+        path = self.root / "site/node_modules/dependency/index.js"
+        path.parent.mkdir(parents=True)
+        path.write_text("const id = " + "12345" + "678901" + ";\n", encoding="utf-8")
+
+        self.assertFalse(
+            any("looks like a national ID" in error for error in self.errors())
+        )
 
     def test_release_baseline_digests_are_not_mistaken_for_national_ids(self) -> None:
         path = self.root / "scripts/release_test_baseline.py"

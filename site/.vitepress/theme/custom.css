@@ -1,0 +1,65 @@
+/* Colours picked from the hero illustration: navy and ember. */
+:root {
+  --vp-c-brand-1: #1d4e89;
+  --vp-c-brand-2: #173f70;
+  --vp-c-brand-3: #1d4e89;
+  --vp-c-brand-soft: rgba(29, 78, 137, 0.12);
+
+  --vp-home-hero-name-color: #a8400f;
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #1d4e89;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #173f70;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: #12325a;
+}
+
+.dark {
+  --vp-c-brand-1: #a9c7ee;
+  --vp-c-brand-2: #c3d8f4;
+  --vp-c-brand-3: #2f67ab;
+  --vp-c-brand-soft: rgba(169, 199, 238, 0.16);
+
+  --vp-home-hero-name-color: #f4a36b;
+
+  --vp-button-brand-bg: #2f67ab;
+  --vp-button-brand-hover-bg: #3a75bd;
+  --vp-button-brand-active-bg: #285a97;
+}
+
+/* The illustration is twice as wide as it is tall. Crop to the robot and the grill. */
+.hero-illustration {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 256px;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 88% 50%;
+  border-radius: 16px;
+}
+
+@media (min-width: 640px) {
+  .hero-illustration {
+    max-width: 330px;
+  }
+}
+
+/* The theme shifts the image column 32px towards the heading. Align the
+   illustration with the right edge of the page so it stays clear of the text. */
+@media (min-width: 960px) {
+  .hero-illustration {
+    left: auto;
+    right: -32px;
+    transform: translateY(-50%);
+    width: calc(100% - 24px);
+    max-width: 520px;
+  }
+}

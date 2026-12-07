@@ -1529,7 +1529,8 @@ def validate_content(
                 errors.append(f"{path}: dangling qualified component reference: {component_id}")
 
     for path in sorted(root.rglob("*")):
-        if not path.is_file() or ".git" in path.parts:
+        # Installed dependencies are third-party files that are never committed.
+        if not path.is_file() or {".git", "node_modules"} & set(path.parts):
             continue
         try:
             text = path.read_text(encoding="utf-8")

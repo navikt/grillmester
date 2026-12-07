@@ -184,10 +184,16 @@ Når du endrer agenter, skills eller pakkeinndeling:
 
 - oppdater [agent- og skillkartet](agents-and-skills.md)
 - hold [installasjonskommandoene](installation.md) copy/paste-klare
+- oppdater [oppsettsguiden](../site/) når agentnavn, installasjonslenker eller
+  oppsettssteg endres
 - oppdater klient-/releasegater dersom capability-grensen endres
 - behold Team eSyfo som vedlikeholder **for Nav**, ikke som produktscope
 - oppdater [PROVENANCE](../PROVENANCE.md) og tredjepartsmerknader ved
   kilde-/assetendringer
+
+Oppsettsguiden ligger i `site/` og publiseres til
+<https://navikt.github.io/grillmester/> av `Site`-workflowen ved merge til
+`main`. Se den lokalt med `pnpm --dir site install` og `pnpm --dir site run dev`.
 
 For å rulle ut kjører du `python3 scripts/bump_version.py patch` i PR-en som
 skal ut, og merger den. `Release`-workflowen publiserer katalogen og den
