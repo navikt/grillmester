@@ -11,7 +11,7 @@ Gjør først [Sett opp Copilot-appen](/oppsett). Som designer trenger du to ting
 
 ## Første økt
 
-1. Legg til repoet til appen du vil arbeide med. Trykk knappen ved **Sessions** i sidemenyen, og velg **Add GitHub repository**.
+1. Åpne prosjektet med appen du vil arbeide med. Har du ikke lagt det til ennå, gjør du [steg 6 i oppsettet](/oppsett#_6-legg-til-et-prosjekt-og-sla-pa-sandkassen) for det først.
 2. Start en økt med **Designer**, og skriv «Kjør demoen». Agenten lager en kopi av appen, starter den med testdata og åpner den i nettleserfanen.
 3. Trykk ⌘⇧C, eller **Pick & Polish** i fanen, og klikk på det du vil endre. Hold Shift for å velge et område.
 4. Skriv ønsket i samtalen, for eksempel «gjør feilmeldingen kortere og flytt den over knappen».

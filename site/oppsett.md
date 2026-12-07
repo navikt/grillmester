@@ -45,7 +45,6 @@ Får du et versjonsnummer allerede i punkt 2, har du Git fra før. Kommer det ik
 
 1. Last ned appen fra [GitHubs hurtigstart](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app) og åpne den.
 2. Velg **Sign in to GitHub**, og logg inn med GitHub-brukeren som har Nav-lisensen.
-3. Legg til et repo eller en mappe når appen spør. Du kan hoppe over dette og legge til senere.
 
 ## 5. Installer Grillmester
 
@@ -56,23 +55,26 @@ Begge lenkene åpner **Plugins** under **Customize** i appen, med verdien ferdig
 
 Appen oppdaterer ikke pluginen selv. Velg **Update** samme sted når du vil ha siste versjon.
 
-## 6. Slå på sandkassen
+## 6. Legg til et prosjekt og slå på sandkassen
 
-Navs regler krever at agenter som kjører kommandoer på maskinen din, kjører i sandkasse. Start en økt i appen og skriv:
+Et prosjekt er et repo du har lagt til i appen. Navs regler krever at agenter som kjører kommandoer på maskinen din, kjører i sandkasse, og sandkassen slås på for ett prosjekt om gangen.
 
-```text
-/app-sandbox-setup
-```
+1. Legg til repoet du skal arbeide i. Trykk knappen ved **Sessions** i sidemenyen, og velg **Add GitHub repository**.
+2. Start en økt i prosjektet og skriv:
+
+   ```text
+   /app-sandbox-setup
+   ```
 
 Skillen lager først en plan og forklarer hva som blir endret. Ingenting skrives før du bekrefter i samtalen. Endringen gjelder nye økter, så skillen kontrollerer oppsettet i en ny økt etterpå. Den bruker Python, som følger med kommandolinjeverktøyene fra steg 3.
 
 Underveis spør den om du bygger, tester eller kjører apper lokalt. Svar ja hvis du skal bruke Designer-agenten med en kjørende app. Da må sandkassen slippe gjennom tilkoblinger til din egen maskin, og skillen forklarer hva det betyr for GitHub-tokenet før du bekrefter.
 
-Sandkassen settes opp per prosjekt. Kjør `/app-sandbox-setup` igjen når du legger til et nytt prosjekt i appen.
+Nye prosjekter starter uten sandkasse. Gjør dette steget på nytt hver gang du legger til et prosjekt i appen.
 
 ## 7. Velg agent
 
-Start en ny økt og velg **Designer**, **Grillmester** eller **Doctor Who**.
+Start en ny økt i prosjektet og velg **Designer**, **Grillmester** eller **Doctor Who**.
 
 Første gang du åpner et repo, spør appen om du stoler på det. Velg å stole på repoer du kjenner. Hopper du over spørsmålet, ber appen om godkjenning for hver handling.
 
