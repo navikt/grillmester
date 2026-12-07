@@ -207,7 +207,10 @@ jobs:
             ] or ((keys | sort) == [
               "agents", "author", "description", "extensions", "license",
               "name", "repository", "skills", "version"
-            ] and .extensions == "extensions/")) and
+            ] and .extensions == "extensions/") or ((keys | sort) == [
+              "agents", "author", "description", "license", "mcpServers",
+              "name", "repository", "skills", "version"
+            ] and .mcpServers == ".mcp.json")) and
             .name == "grillmester" and
             (.version | type == "string") and
             (.description | type == "string" and length > 0) and
@@ -617,7 +620,10 @@ jobs:
             ] or ((keys | sort) == [
               "agents", "author", "description", "extensions", "license",
               "name", "repository", "skills", "version"
-            ] and .extensions == "extensions/")) and
+            ] and .extensions == "extensions/") or ((keys | sort) == [
+              "agents", "author", "description", "license", "mcpServers",
+              "name", "repository", "skills", "version"
+            ] and .mcpServers == ".mcp.json")) and
             .name == "grillmester" and
             (.version | type == "string") and
             (.description | type == "string" and length > 0) and
@@ -2065,7 +2071,10 @@ jobs:
               ] or ((keys | sort) == [
                 "agents", "author", "description", "extensions", "license",
                 "name", "repository", "skills", "version"
-              ] and .extensions == "extensions/")) and
+              ] and .extensions == "extensions/") or ((keys | sort) == [
+                "agents", "author", "description", "license", "mcpServers",
+                "name", "repository", "skills", "version"
+              ] and .mcpServers == ".mcp.json")) and
               (.author | keys) == ["name"] and
               .name == "grillmester" and
               .version == $version and

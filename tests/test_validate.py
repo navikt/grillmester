@@ -183,6 +183,32 @@ class PackageValidationTest(unittest.TestCase):
         self.write_json("plugin/plugin.json", manifest)
         self.assert_error("expands the reviewed component surface")
 
+    def test_plugin_must_point_to_the_reviewed_mcp_file(self) -> None:
+        manifest = self.load_json("plugin/plugin.json")
+        manifest["mcpServers"] = "servers.json"
+        self.write_json("plugin/plugin.json", manifest)
+        self.assert_error("plugin/plugin.json must point to .mcp.json")
+
+    def test_unreviewed_mcp_server_is_rejected(self) -> None:
+        servers = self.load_json("plugin/.mcp.json")
+        servers["mcpServers"]["aksel"] = {
+            "type": "http",
+            "url": "https://aksel-mcp.nav.no/mcp",
+            "tools": ["*"],
+        }
+        self.write_json("plugin/.mcp.json", servers)
+        self.assert_error("differs from the reviewed MCP servers")
+
+    def test_changed_mcp_server_address_is_rejected(self) -> None:
+        servers = self.load_json("plugin/.mcp.json")
+        servers["mcpServers"]["com.figma/figma-mcp"]["url"] = "https://example.com/mcp"
+        self.write_json("plugin/.mcp.json", servers)
+        self.assert_error("differs from the reviewed MCP servers")
+
+    def test_missing_mcp_server_file_is_rejected(self) -> None:
+        (self.root / "plugin/.mcp.json").unlink()
+        self.assert_error("missing required file")
+
     def test_app_extension_declaration_is_rejected(self) -> None:
         manifest = self.load_json("plugin/plugin.json")
         manifest["extensions"] = "extensions/"

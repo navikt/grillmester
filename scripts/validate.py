@@ -31,6 +31,18 @@ prose_lines = _SKILL_MODULE.prose_lines
 PLUGIN_NAME = "grillmester"
 PACKAGE_NAMES = ("grillmester",)
 PACKAGE_PATHS = {"grillmester": "plugin"}
+# The only MCP server the plugin declares (ADR 0041). Name, address and tool
+# selection equal Nav's MCP registry entry, so a user who already has the
+# server from there gets one server, not two.
+REVIEWED_MCP_SERVERS = {
+    "mcpServers": {
+        "com.figma/figma-mcp": {
+            "type": "http",
+            "url": "https://mcp.figma.com/mcp",
+            "tools": ["*"],
+        }
+    }
+}
 PLUGIN_REPOSITORY = "navikt/grillmester"
 LEGACY_SKILL_PREFIX = f"{PLUGIN_NAME}-"
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
@@ -830,6 +842,16 @@ def load_content_lock(
     return sources, agents, skills
 
 
+def validate_mcp_servers(root: Path, errors: list[str]) -> None:
+    known_errors = len(errors)
+    declared = load_json(root / PACKAGE_PATHS[PLUGIN_NAME] / ".mcp.json", errors)
+    if len(errors) == known_errors and declared != REVIEWED_MCP_SERVERS:
+        errors.append(
+            "plugin/.mcp.json differs from the reviewed MCP servers; "
+            "a new or changed server needs an architecture decision"
+        )
+
+
 def validate_attribution(
     root: Path, sources: dict[str, dict[str, Any]], errors: list[str]
 ) -> None:
@@ -950,7 +972,7 @@ def validate_manifests(root: Path, errors: list[str]) -> str | None:
             )
         allowed_keys = set(expected_plugin_keys)
         if name == "grillmester":
-            allowed_keys.add("agents")
+            allowed_keys.update({"agents", "mcpServers"})
         unexpected_plugin_keys = set(plugin) - allowed_keys
         if unexpected_plugin_keys:
             errors.append(
@@ -970,6 +992,8 @@ def validate_manifests(root: Path, errors: list[str]) -> str | None:
             errors.append(f"{PACKAGE_PATHS[name]}/plugin.json must point to skills/")
         if name == "grillmester" and plugin.get("agents") != "agents/":
             errors.append("plugin/plugin.json must point to agents/")
+        if name == "grillmester" and plugin.get("mcpServers") != ".mcp.json":
+            errors.append("plugin/plugin.json must point to .mcp.json")
         for key in ("description", "author", "repository", "license"):
             if not plugin.get(key):
                 errors.append(f"{PACKAGE_PATHS[name]}/plugin.json is missing {key}")
@@ -1794,6 +1818,7 @@ def validate_repo(root: Path) -> list[str]:
     validate_layout(root, errors)
     validate_assets(root, errors)
     validate_manifests(root, errors)
+    validate_mcp_servers(root, errors)
     validate_opencode_projection(root, errors)
     validate_copilot_full_manifest(root, errors)
     validate_focused_context_projections(root, errors)

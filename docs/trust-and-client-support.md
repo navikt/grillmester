@@ -53,7 +53,9 @@ datostemplet release.
 De tre offentlige agentene må fungere på tvers av Copilot CLI, app og cloud.
 De utelater derfor `tools` og arver runtimeflaten. Navs MCP Registry,
 enterprise-policy og brukerens godkjenninger avgjør hvilke tools og
-sideeffekter som faktisk er tilgjengelige.
+sideeffekter som faktisk er tilgjengelige. Pluginen deklarerer selv bare
+Figma-serveren, som ikke gir verktøy før brukeren har logget inn hos Figma. Se
+[ADR 0041](adr/0041-figma-serveren-folger-med-pluginen.md).
 
 Manglende GitHub Projects- eller Figma-write skal gi et reviewbart utkast eller
 `NEEDS_INPUT`, aldri falsk suksess. Interne roller har

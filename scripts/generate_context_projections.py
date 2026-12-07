@@ -828,6 +828,9 @@ def build_copilot_projection(
         raise ProjectionError("focused Copilot source must be the Grillmester plugin")
     if "extensions" in plugin_manifest:
         raise ProjectionError("Copilot source must not declare app extensions")
+    # The focused target runs local models inside the launcher's trust boundary
+    # (ADR 0006), so it leaves out the MCP server the full plugin declares.
+    plugin_manifest.pop("mcpServers", None)
     files: dict[str, GeneratedFile] = {}
     focused_plugin = (
         json.dumps(plugin_manifest, indent=2, ensure_ascii=False) + "\n"

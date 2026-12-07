@@ -499,8 +499,25 @@ er myke grenser og kan omgås med direkte tokenbruk.
 Hvis rollen forbyr kommandokjøring, eller runtime-en mangler både en godkjent
 semantisk integrasjon og `gh`, skal Grillmester bevare et reviewbart utkast og
 returnere `NEEDS_INPUT`/`NEEDS_CONTEXT`; den skal ikke bytte til rå API-kall.
-Oppsett av en write-capable MCP er enterprise-/teameid og reviewes separat fra
-plugininstallasjonen.
+Oppsett av en write-capable GitHub MCP er enterprise-/teameid og reviewes
+separat fra plugininstallasjonen.
+
+## Figma-serveren
+
+Pluginen deklarerer Figma-serveren `com.figma/figma-mcp`, med samme navn og
+adresse som i Navs verktøykatalog. Copilot laster den sammen med pluginen. Den
+gir ingen verktøy før du har logget inn hos Figma og godkjent tilgangen.
+Verktøyene omfatter da også skriving til Figma.
+
+Bruker du ikke Figma, slår du serveren av under **Installed** i Copilot-appen
+eller i terminalen:
+
+```bash
+copilot mcp disable com.figma/figma-mcp
+```
+
+OpenCode-målet og målene for lokale modeller får ikke serveren fra pluginen. Se
+[ADR 0041](adr/0041-figma-serveren-folger-med-pluginen.md).
 
 ## Aktivering i ett teamrepo
 

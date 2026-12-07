@@ -1582,10 +1582,15 @@ class PublishWorkflowContractTest(unittest.TestCase):
             "marketplace"
         ]["owner"]
         self.assertNotIn("extensions", manifest)
+        earlier = {key: value for key, value in manifest.items() if key != "mcpServers"}
+        self.assertNotEqual(earlier, manifest)
         cases = (
             ("source manifest", manifest, 0),
-            ("earlier release with extensions", {**manifest, "extensions": "extensions/"}, 0),
-            ("other extensions directory", {**manifest, "extensions": "other/"}, 1),
+            ("earlier release without MCP servers", earlier, 0),
+            ("earlier release with extensions", {**earlier, "extensions": "extensions/"}, 0),
+            ("other extensions directory", {**earlier, "extensions": "other/"}, 1),
+            ("other MCP server file", {**manifest, "mcpServers": "servers.json"}, 1),
+            ("MCP servers and extensions together", {**manifest, "extensions": "extensions/"}, 1),
             ("unknown component key", {**manifest, "hooks": "hooks/"}, 1),
         )
         jq = shutil.which("jq")
