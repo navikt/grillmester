@@ -50,6 +50,10 @@
     "wayfinder"
   ],
   "files": {
+    ".mcp.json": {
+      "sha256": "f0ac5721afa367577d92a7c10c05607a66902f9b3a37cc2c3d6930c26df31159",
+      "mode": "0644"
+    },
     "LICENSE": {
       "sha256": "9338442d0b677ff76d064e16719f02ad977bb9efa6d2bc5f5e5daaea203a0019",
       "mode": "0644"
@@ -83,7 +87,7 @@
       "mode": "0644"
     },
     "plugin.json": {
-      "sha256": "e7df20d1a85bb1e93fca51e3c2a6f4801dbe12aca984570e5a6fb8bfe371091d",
+      "sha256": "e436b62a26f5ffe4e17d42e4db87a8de2ede3215b8c77b5cce955105eaaac039",
       "mode": "0644"
     },
     "skills/accessibility-review/SKILL.md": {

@@ -300,7 +300,9 @@ class FocusedContextGenerationTest(unittest.TestCase):
         )
 
         full_plugin = json.loads((ROOT / "plugin/plugin.json").read_bytes())
+        self.assertEqual(".mcp.json", full_plugin.pop("mcpServers"))
         self.assertEqual(full_plugin, json.loads(copilot["plugin.json"][0]))
+        self.assertNotIn(".mcp.json", copilot)
         self.assertFalse(any(path.startswith("extensions/") for path in copilot))
         self.assertFalse(any(path.startswith("extensions/") for path in opencode))
         self.assertEqual(
@@ -320,6 +322,7 @@ class FocusedContextGenerationTest(unittest.TestCase):
             {
                 "agents/grillmester.agent.md",
                 "agents/grill-inspektor.agent.md",
+                "plugin.json",
                 "skills/diagnosing-bugs/SKILL.md",
                 "skills/grilling/SKILL.md",
                 "skills/issue-management/SKILL.md",

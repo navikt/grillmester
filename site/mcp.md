@@ -1,25 +1,35 @@
 # MCP-servere
 
-En MCP-server gir agenten tilgang til et verktøy utenfor samtalen, for eksempel Figma eller Nais. Grillmester virker uten, så koble bare til dem du trenger.
+En MCP-server gir agenten tilgang til et verktøy utenfor samtalen, for eksempel Figma eller Nais. Figma-serveren følger med Grillmester. De andre kobler du til når du trenger dem.
 
 Bruk bare servere som står i [Navs verktøykatalog](https://ki-utvikling.nav.no/verktoy?type=mcp#catalog).
 
 ## Hvilke trenger du?
 
-Designere trenger Figma for å arbeide i Figma. Utviklere kobler til Nais når agenten skal lese fra plattformen. Aksel er valgfri, for agenten slår opp i de installerte pakkene og på aksel.nav.no uten serveren.
+Designere trenger Figma for å arbeide i Figma, og den serveren følger med. Utviklere kobler til Nais når agenten skal lese fra plattformen. Aksel er valgfri, for agenten slår opp i de installerte pakkene og på aksel.nav.no uten serveren.
 
 | Server | Koble til når | Uten den |
 | :--- | :--- | :--- |
-| Figma | Designer-agenten skal lese eller lage Figma-skisser | Agenten lager et utkast, og Figma-fila står urørt |
+| Figma | Følger med. Du logger inn hos Figma når Designer-agenten skal lese eller lage Figma-skisser | Agenten lager et utkast, og Figma-fila står urørt |
 | Aksel | du vil ha oppslag i komponenter, props, tokens og ikoner | Agenten henter det samme fra [aksel.nav.no](https://aksel.nav.no) |
 | Nais | du kjører `/security-triage`, eller agenten skal lese fra Nais | Sikkerhetstriagen sier hvilke arbeidslaster som ikke er sjekket |
 | Playwright | klienten mangler nettleserfane, som Copilot CLI | Trengs ikke i Copilot-appen |
 
 GitHub-serveren følger med Copilot, så den trenger du ikke koble til. Den står ikke i listen over servere i appen. Agenten bruker den til å lese varsler, issues og pull requests.
 
+## Figma
+
+Figma-serveren følger med Grillmester, så du trenger ikke legge den til. Den står under **MCP Servers** i fanen **Installed** som `com.figma/figma-mcp`. Figma ber deg logge inn og godkjenne tilgangen første gang.
+
+Står den ikke der, har du en eldre versjon av Grillmester. Velg **Update** ved Grillmester under **Plugins** i samme fane. Bruker du ikke Figma, slår du serveren av med bryteren.
+
+Designer-agenten leser fra Figma uten å spørre. Den oppretter eller endrer en Figma-fil bare når du har bedt om det.
+
+Viser appen Figma som tilkoblet uten at agenten finner verktøyene, velger du Figma-integrasjonen i meldingen og prøver igjen.
+
 ## Koble til en server i Copilot-appen
 
-Du legger til serveren selv, med verdiene fra Navs verktøykatalog. Stegene er de samme for alle serverne:
+Aksel og Nais legger du til selv, med verdiene fra Navs verktøykatalog. Stegene er de samme for begge:
 
 1. Velg **Customize** i sidemenyen, og fanen **Installed** øverst.
 2. Velg **Add server** ved **MCP Servers**, og deretter **Add custom server**.
@@ -28,19 +38,10 @@ Du legger til serveren selv, med verdiene fra Navs verktøykatalog. Stegene er d
 
 | Server | Server name | Server type | Fyll inn |
 | :--- | :--- | :--- | :--- |
-| Figma | `figma` | **HTTP** | **URL**: `https://mcp.figma.com/mcp` |
 | Aksel | `aksel` | **HTTP** | **URL**: `https://aksel-mcp.nav.no/mcp` |
 | Nais | `nais` | **Local** | **Command**: `nais` og **Arguments**: `alpha mcp serve` |
 
 Serveren står etterpå under **MCP Servers** i samme fane. Bryteren til høyre slår den av og på.
-
-### Figma
-
-Figma ber deg logge inn og godkjenne tilgangen første gang.
-
-Designer-agenten leser fra Figma uten å spørre. Den oppretter eller endrer en Figma-fil bare når du har bedt om det.
-
-Viser appen Figma som tilkoblet uten at agenten finner verktøyene, velger du Figma-integrasjonen i meldingen og prøver igjen.
 
 ### Aksel
 
