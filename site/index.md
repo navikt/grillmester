@@ -16,15 +16,15 @@ hero:
       link: /oppsett
 features:
   - title: Designer
-    details: Åpner en kjørende app ved siden av samtalen. Du peker på det du vil endre, og ser forslaget med appens egne komponenter. Designer kan også arbeide i Figma.
+    details: Agenten for design. Åpner en kjørende app ved siden av samtalen. Du peker på det du vil endre, og ser forslaget med appens egne komponenter. Kan også arbeide i Figma.
     link: /designer
     linkText: For designere
   - title: Grillmester
-    details: Tar en utviklingsoppgave fra undersøkelse til verifisert endring i én samtale, og spør når et valg er ditt å ta.
+    details: Agenten for utvikling. Tar en utviklingsoppgave fra undersøkelse til verifisert endring i én samtale, og spør når et valg er ditt å ta.
     link: /utvikler
     linkText: For utviklere
   - title: Doctor Who
-    details: Hjelper med mål, prioritering, discovery, workshops og teamhelse.
+    details: Agenten for produktarbeid. Hjelper med mål, prioritering, discovery, workshops og teamhelse.
 ---
 
 ## Dette trenger du

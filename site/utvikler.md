@@ -1,6 +1,6 @@
 # For utviklere
 
-Grillmester tar en utviklingsoppgave gjennom undersøkelse, plan, implementering og verifikasjon i samme samtale. Den skriver koden selv og spør deg når et valg er ditt å ta.
+Grillmester-agenten tar en utviklingsoppgave gjennom undersøkelse, plan, implementering og verifikasjon i samme samtale. Den skriver koden selv og spør deg når et valg er ditt å ta.
 
 ## Oppsett
 

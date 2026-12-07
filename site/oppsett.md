@@ -10,7 +10,7 @@ Copilot-lisensen fra Nav knyttes til en GitHub-bruker som er medlem av organisas
 
 1. Lag en bruker på [github.com](https://github.com/signup), eller bruk en du har fra før. Du kan bruke den private brukeren din eller lage en egen for Nav.
 2. Slå på tofaktorautentisering under [Password and authentication](https://github.com/settings/security).
-3. Legg til Nav-e-posten din under [Emails](https://github.com/settings/emails).
+3. Legg til Nav-e-posten din under [Emails](https://github.com/settings/emails), hvis den ikke står der fra før.
 4. Åpne [My Apps](https://myapps.microsoft.com/), logg inn med Nav-kontoen og velg appen for GitHub. Følg innloggingen til du er medlem av navikt.
 
 Finner du ikke GitHub-appen i My Apps, ber du om den under **Legg til apper**.
@@ -60,7 +60,7 @@ Navs regler krever at agenter som kjører kommandoer på maskinen din, kjører i
 
 Skillen lager først en plan og forklarer hva som blir endret. Ingenting skrives før du bekrefter i samtalen. Endringen gjelder nye økter, så skillen kontrollerer oppsettet i en ny økt etterpå. Den bruker Python, som følger med kommandolinjeverktøyene fra steg 3.
 
-Underveis spør den om du bygger, tester eller kjører apper lokalt. Svar ja hvis du skal bruke Designer med en kjørende app. Da må sandkassen slippe gjennom tilkoblinger til din egen maskin, og skillen forklarer hva det betyr for GitHub-tokenet før du bekrefter.
+Underveis spør den om du bygger, tester eller kjører apper lokalt. Svar ja hvis du skal bruke Designer-agenten med en kjørende app. Da må sandkassen slippe gjennom tilkoblinger til din egen maskin, og skillen forklarer hva det betyr for GitHub-tokenet før du bekrefter.
 
 Sandkassen settes opp per prosjekt. Kjør `/app-sandbox-setup` igjen når du legger til et nytt prosjekt i appen.
 
