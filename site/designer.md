@@ -4,10 +4,13 @@ Designer-agenten åpner appen din i en nettleserfane ved siden av samtalen. Du p
 
 ## Dette trenger du i tillegg
 
-Gjør først [Sett opp Copilot-appen](/oppsett). Som designer trenger du to ting til:
+Gjør først [Sett opp Copilot-appen](/oppsett). Som designer trenger du dette i tillegg:
 
 - Node.js 18 eller nyere, som agenten bruker for å starte apper. Installer gjeldende LTS-versjon fra [nodejs.org](https://nodejs.org), og start Copilot-appen på nytt etterpå.
-- [Figma-serveren](/mcp#figma), hvis agenten skal lese eller lage Figma-skisser.
+- [Figma-serveren](/mcp#figma), som lar agenten lese og lage Figma-skisser.
+- [Aksel-serveren](/mcp#aksel), som gir agenten oppslag i komponenter, tokens og ikoner.
+
+Figma og Aksel er MCP-servere. [MCP-servere](/mcp#koble-til-en-server-i-copilot-appen) viser steg for steg hvordan du legger dem til i appen.
 
 ## Første økt
 

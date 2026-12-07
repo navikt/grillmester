@@ -9,6 +9,8 @@ Gjør [Sett opp Copilot-appen](/oppsett). Når `/app-sandbox-setup` spør, svare
 - Med maskering av GitHub-tokenet stopper Gradle-daemonen, Testcontainers og utviklingsservere. Nye oppsett har derfor maskeringen av når du bygger lokalt.
 - Slipper du til Docker-socketen, har agenten i praksis tilgang til hele maskinen. Velg bort Docker hvis du ikke bruker Testcontainers.
 
+Koble til [MCP-serverne](/mcp) du trenger: Aksel når du bygger frontend, og Nais når agenten skal lese fra plattformen. GitHub-serveren følger med Copilot.
+
 ### Copilot CLI
 
 Foretrekker du terminalen, installerer du Grillmester fra pluginmarkedsplassen:
@@ -65,7 +67,7 @@ Hele listen står i [Agenter og skills](https://github.com/navikt/grillmester/bl
 
 | Kilde | Dette leser den | I appen | I terminalen |
 | :--- | :--- | :--- | :--- |
-| GitHub | varsler fra avhengighets-, kode- og hemmelighetsskanning, og åpne Dependabot-PR-er | [GitHub-serveren](/mcp) | `gh` |
+| GitHub | varsler fra avhengighets-, kode- og hemmelighetsskanning, og åpne Dependabot-PR-er | GitHub-serveren, som følger med Copilot | `gh` |
 | Nais | sårbarheter i imagene som kjører | [Nais-serveren](/mcp#nais) | `nais` |
 
 Mangler tilgangen til Nais, sier rapporten hvilke arbeidslaster som ikke er sjekket. Det som ikke er sjekket, står som ukjent.

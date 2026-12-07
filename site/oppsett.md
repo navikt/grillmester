@@ -59,7 +59,7 @@ Appen oppdaterer ikke pluginen selv. Velg **Update** samme sted når du vil ha s
 
 Et prosjekt er et repo du har lagt til i appen. Navs regler krever at agenter som kjører kommandoer på maskinen din, kjører i sandkasse, og sandkassen slås på for ett prosjekt om gangen.
 
-1. Legg til repoet du skal arbeide i. Trykk knappen ved **Sessions** i sidemenyen, og velg **Add GitHub repository**.
+1. Legg til repoet du skal arbeide i. Velg **File** i menylinjen og **Add from GitHub**, og finn repoet. Har du repoet på maskinen fra før, velger du **Add Local Folder or Repository**.
 2. Start en økt i prosjektet og skriv:
 
    ```text
@@ -78,4 +78,4 @@ Start en ny økt i prosjektet og velg **Designer**, **Grillmester** eller **Doct
 
 Første gang du åpner et repo, spør appen om du stoler på det. Velg å stole på repoer du kjenner. Hopper du over spørsmålet, ber appen om godkjenning for hver handling.
 
-Fortsett med [For designere](/designer) eller [For utviklere](/utvikler).
+Fortsett med [For designere](/designer) eller [For utviklere](/utvikler). Der står det også hvilke [MCP-servere](/mcp) du bør koble til.
