@@ -9,7 +9,7 @@ Gjør [Sett opp Copilot-appen](/oppsett). Når `/app-sandbox-setup` spør, svare
 - Med maskering av GitHub-tokenet stopper Gradle-daemonen, Testcontainers og utviklingsservere. Nye oppsett har derfor maskeringen av når du bygger lokalt.
 - Slipper du til Docker-socketen, har agenten i praksis tilgang til hele maskinen. Velg bort Docker hvis du ikke bruker Testcontainers.
 
-Koble til [MCP-serverne](/mcp) du trenger: Aksel når du bygger frontend, og Nais når agenten skal lese fra plattformen. GitHub-serveren følger med Copilot.
+Koble til [Nais-serveren](/mcp#nais) når agenten skal lese fra plattformen. GitHub-serveren følger med Copilot.
 
 ### Copilot CLI
 

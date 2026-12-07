@@ -6,7 +6,7 @@ Bruk bare servere som står i [Navs verktøykatalog](https://ki-utvikling.nav.no
 
 ## Hvilke trenger du?
 
-Designere bør koble til Figma og Aksel. Utviklere kobler til Aksel når de bygger frontend, og Nais når agenten skal lese fra plattformen.
+Designere trenger Figma for å arbeide i Figma. Utviklere kobler til Nais når agenten skal lese fra plattformen. Aksel er valgfri, for agenten slår opp i de installerte pakkene og på aksel.nav.no uten serveren.
 
 | Server | Koble til når | Uten den |
 | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ Viser appen Figma som tilkoblet uten at agenten finner verktøyene, velger du Fi
 
 ### Aksel
 
-Aksel-serveren trenger ingen innlogging. Den gir agenten oppslag i Aksels dokumentasjon, komponenter, tokens og ikoner.
+Aksel-serveren er valgfri og trenger ingen innlogging. Den gir agenten oppslag i Aksels dokumentasjon, komponenter, tokens og ikoner.
 
 ### Nais
 
