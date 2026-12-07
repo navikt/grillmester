@@ -25,15 +25,21 @@ På [github.com/settings/copilot](https://github.com/settings/copilot) ser du om
 
 Bruk Nav-lisensen. Private abonnementer og verktøy med egen API-nøkkel er ikke tillatt.
 
-## 3. Sjekk at Git er installert
+## 3. Installer Git
 
-Copilot-appen trenger Git. Åpne Terminal og skriv:
+Copilot-appen trenger Git, og Git er ikke installert på en ny Mac. macOS installerer det for deg første gang du spør etter det:
 
-```bash
-git --version
-```
+1. Åpne Terminal. Trykk ⌘ og mellomrom, skriv «Terminal» og trykk Enter.
+2. Skriv kommandoen under og trykk Enter.
 
-Får du et versjonsnummer, er Git på plass. Spør macOS i stedet om du vil installere kommandolinjeverktøy for utviklere, godtar du og venter til installasjonen er ferdig.
+   ```bash
+   git --version
+   ```
+
+3. macOS spør om du vil installere kommandolinjeverktøy for utviklere. Velg å installere, godta vilkårene og vent til installasjonen er ferdig. Det kan ta noen minutter.
+4. Skriv `git --version` en gang til. Får du et versjonsnummer, er Git på plass.
+
+Får du et versjonsnummer allerede i punkt 2, har du Git fra før. Kommer det ikke noe spørsmål, skriver du `xcode-select --install` i Terminal.
 
 ## 4. Installer Copilot-appen
 
