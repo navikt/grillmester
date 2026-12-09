@@ -433,8 +433,8 @@ the Hovmester-imported rights scope changes. The rights journal binds the
 updated content lock and this provenance record while preserving the underlying
 decision in #56.
 
-The imported `designer` agent is renamed `los`, shown as Los. Designer was a generic
-placeholder name. The change renames the agent's ID, file and heading and the references to
+PR [#151](https://github.com/navikt/grillmester/pull/151) reviews the rename of the
+imported `designer` agent to `los`, shown as Los. Designer was a generic placeholder name. The change renames the agent's ID, file and heading and the references to
 it in the content lock, the generators, the launchers and the documentation. Within the
 rights scope it changes the agent's references to itself and the commit identity of the
 owned copy in `design-prototype`, from `Designer` to `Los`. The agent's behavior, model,
