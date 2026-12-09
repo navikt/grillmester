@@ -434,15 +434,16 @@ updated content lock and this provenance record while preserving the underlying
 decision in #56.
 
 PR [#151](https://github.com/navikt/grillmester/pull/151) reviews the rename of the
-imported `designer` agent to `los`, shown as Los. Designer was a generic placeholder name. The change renames the agent's ID, file and heading and the references to
-it in the content lock, the generators, the launchers and the documentation. Within the
+imported `designer` agent to `los`, shown as Los. Designer was a generic placeholder
+name. The change renames the agent's ID, file and heading and the references to it in
+the content lock, the generators, the launchers and the documentation. Within the
 rights scope it changes the agent's references to itself and the commit identity of the
 owned copy in `design-prototype`, from `Designer` to `Los`. The agent's behavior, model,
 tools, preloaded skills and source lineage are unchanged, and the content lock keeps the
 Hovmester source path `.github/agents/designer.agent.md`. It adds no third-party
-material. The new name is outside the naming scope of #56, so rebinding the
-rights journal needs a decision that covers the name `los` as well as the current-content
-review.
+material. The new name is outside the naming scope of #56, so the review in #151 also
+covers the name `los`. The rights journal binds the renamed content, the content lock
+and this provenance record while preserving the underlying decision in #56.
 
 Imported skills:
 

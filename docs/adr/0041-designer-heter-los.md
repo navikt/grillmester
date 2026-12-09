@@ -36,5 +36,5 @@ rollene kan vises til brukeren installerer i en ny, tom mappe.
 
 Los er Hovmester-importert innhold i rettighetsomfanget. Det nye navnet ligger
 utenfor navngivningsomfanget til den underliggende rettighetsbeslutningen i #56.
-Rettighetsjournalen kan derfor først bindes på nytt når en beslutning dekker
-navnet `los`, i tillegg til gjennomgangen av gjeldende innhold.
+Gjennomgangen i #151 dekker derfor også navnet `los`, og rettighetsjournalen
+bindes på nytt med den som gjennomgang av gjeldende innhold.
