@@ -22,7 +22,7 @@ class ReadmeOnboardingContractTest(unittest.TestCase):
         # Keep onboarding compact; setup steps and installation details live in guides.
         self.assertLessEqual(len(text.splitlines()), 80)
         self.assertLessEqual(len(text.split()), 450)
-        for agent in ("Grillmester", "Designer", "Doctor Who"):
+        for agent in ("Grillmester", "Los", "Doctor Who"):
             with self.subTest(agent=agent):
                 self.assertIn(f"| **{agent}**", text)
 

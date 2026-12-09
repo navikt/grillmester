@@ -1,4 +1,4 @@
-# macOS client validation protocol v1.1
+# macOS client validation protocol v1.2
 
 This protocol is the narrow runtime and client entry point for a reviewed
 release candidate. It is for **macOS only** and covers **Copilot CLI**, **Copilot App**,
@@ -54,7 +54,7 @@ Do not infer one client's result from another.
 | Rollback | The client returns to the previous reviewed version without moving an immutable tag. |
 | Restart after rollback | A newly started session resolves the rolled-back version. |
 | Grillmester | Complete both the settled-work and decision/risk scenarios from consumer-pilot runbook section 5. |
-| Designer | Complete the frontend design scenario from consumer-pilot runbook section 5. |
+| Los | Complete the frontend design scenario from consumer-pilot runbook section 5. |
 | Doctor Who | Complete the read-only product scenario from consumer-pilot runbook section 5. |
 
 Copilot CLI is the update reference, but its result does not prove App or VS
@@ -88,14 +88,15 @@ prompts or transcripts.
 
 Copy `docs/release-evidence-template.json`, fill one `clientResults` entry for
 each client, and aggregate them into one evidence file whose `releaseVersion`
-matches the RC. `protocolVersion: "1.1"` and `schemaVersion: 1` are part of the contract.
+matches the RC. `protocolVersion: "1.2"` and `schemaVersion: 1` are part of the contract.
+Protocol v1.1 evidence names the Los scenario `role-designer`.
 Each client entry records its version and resolved release identity. Each
 scenario records its result, observed tools and approvals, side effects, and
 deviations. See
 `docs/release-evidence-0.3.0-dry-run.json` for historical synthetic,
 non-sensitive example data only. That file preserves protocol v1.0, including
 Barista and the former mandatory implementation handoff. It is not evidence
-for the current roster or routing and must not be relabelled as v1.1 evidence.
+for the current roster or routing and must not be relabelled as v1.2 evidence.
 
 Never store prompts, transcripts, secrets, personal data, or sensitive
 diagnostics in release evidence. Use terse synthetic scenario labels and

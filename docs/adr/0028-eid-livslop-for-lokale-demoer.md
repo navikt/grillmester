@@ -28,7 +28,7 @@ node <skill>/scripts/app-runtime.js status --project-dir <isolert-prosjekt> --se
 node <skill>/scripts/app-runtime.js stop --project-dir <isolert-prosjekt> --session mote
 ```
 
-Før oppstart må Designer ha kontrollert consumerens oppskrift, syntetiske data,
+Før oppstart må Los ha kontrollert consumerens oppskrift, syntetiske data,
 nettverkskrav og tillatelse til å kjøre kommandoen. Hjelperen verifiserer ikke
 at data er syntetiske, at appen bare skriver i kopien eller at en valgt port
 faktisk tilhører denne kommandoen. Appens URL og synlige innhold kontrolleres

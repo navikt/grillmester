@@ -319,7 +319,7 @@ class LocalModeTests(unittest.TestCase):
 
     def test_focused_context_is_grillmester_only_but_full_keeps_public_agents(self) -> None:
         with self.assertRaisesRegex(LOCAL.LocalModeError, "only the grillmester"):
-            LOCAL.validate_config(self._config(agent="designer"))
+            LOCAL.validate_config(self._config(agent="los"))
         observed = LOCAL.validate_config(
             self._config(agent="doctor-who", context="full")
         )
@@ -2804,7 +2804,7 @@ class LocalModeTests(unittest.TestCase):
                     "--client",
                     "copilot",
                     "--agent",
-                    "designer",
+                    "los",
                     "--print-command",
                 ],
                 distribution_root=self.distribution,
@@ -2814,7 +2814,7 @@ class LocalModeTests(unittest.TestCase):
         self.assertEqual(0, result)
         self.assertEqual(["copilot:False"], resolutions)
         self.assertIn(str((self.distribution / "plugin").resolve()), stdout.getvalue())
-        self.assertIn("grillmester:designer", stdout.getvalue())
+        self.assertIn("grillmester:los", stdout.getvalue())
         self.assertFalse((self.root / "state").exists())
         persisted = LOCAL.load_config(environment=self.environment)
         self.assertEqual("focused", persisted.context)
@@ -3305,7 +3305,7 @@ class LocalModeTests(unittest.TestCase):
                     "--client",
                     "copilot",
                     "--agent",
-                    "designer",
+                    "los",
                     "--context",
                     "focused",
                     "--provider-id",

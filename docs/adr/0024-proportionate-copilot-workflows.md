@@ -17,7 +17,7 @@ test duration. A large, settled change can therefore trigger an unnecessary
 handover. Barista remains useful as an explicitly solo workflow, including in
 saved launcher settings and the focused Copilot payload.
 
-Designer now supports a saved canvas workspace. Its instructions still mix
+Los now supports a saved canvas workspace. Its instructions still mix
 that route with portable server mechanics, Figma-specific delivery language,
 and inconsistent browser and Aksel fallbacks. Several skills also ask for
 approval again after the user has already authorized the exact action.
@@ -35,7 +35,7 @@ approval again after the user has already authorized the exact action.
 - Keep Barista, all existing agent IDs, model settings, invocation policies,
   saved defaults and focused payload membership. Removing Barista is a separate
   migration decision after comparative Copilot app trials.
-- Keep Designer's mandate from ADR 0013. Use one delivery route at a time:
+- Keep Los's mandate from ADR 0013. Use one delivery route at a time:
   native Designverksted when available, the portable browser workflow when
   needed, or Figma when requested. Load route mechanics conditionally.
 - Distinguish production Aksel components from verified component markup in a

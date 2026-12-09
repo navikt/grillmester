@@ -33,12 +33,12 @@ Oppdatering, automatisk oppdatering i CLI og pinning står i [installasjonsguide
 | Agent | Bruk når |
 | --- | --- |
 | **Grillmester** 🔥 | Undersøker, planlegger, implementerer og verifiserer utviklingsoppgaver i samme samtale. Avklarer vesentlige valg og bruker uavhengig review etter risiko. |
-| **Designer** 🎨 | Du vil utforske eller forbedre apper, brukerflyt og konsepter med ekte komponenter. Bruker nettleserfanen eller Figma, og kan implementere når du ber om det. |
+| **Los** 🎨 | Du vil utforske eller forbedre apper, brukerflyt og konsepter med ekte komponenter. Bruker nettleserfanen eller Figma, og kan implementere når du ber om det. |
 | **Doctor Who** 🕰️ | Du trenger støtte til discovery, mål, prioritering, workshops, teamhelse, produktfag eller Nav-arkitektur. |
 
 Beskriv ønsket resultat, kontekst og avgrensninger. Agenten laster normalt
 riktige skills selv. Grill-inspektør gir uavhengig review hvis du vil; Researcher og
-Perspektiv brukes ved behov. Barista og Kokk er erstattet av Grillmester.
+Perspektiv brukes ved behov. Barista og Kokk er erstattet av Grillmester, og Designer heter nå Los.
 [Se alle agenter og skills](docs/agents-and-skills.md).
 
 ## Støtte og avgrensninger

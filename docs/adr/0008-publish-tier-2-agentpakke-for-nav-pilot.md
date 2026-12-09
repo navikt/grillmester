@@ -31,7 +31,7 @@ deterministisk av `scripts/generate_agentpakke_manifest.py` og peker på:
 - `targets/opencode-v1/` og `targets/opencode-v1-focused/` for OpenCode
 
 Hver payload oppgir sine egne `primaryAgents`. Full payload bruker de fire
-offentlige agentene Grillmester, Barista, Designer og Doctor Who. Focused-
+offentlige agentene Grillmester, Barista, Los og Doctor Who. Focused-
 payload bruker Barista og Grill-inspektør, med Barista først og dermed som
 standard. Generatoren avleder fullrosteren fra launcherens offentlige agenter,
 verifiserer den mot innholdslåsen og krever at focused-rosteren stemmer med

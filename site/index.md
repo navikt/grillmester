@@ -15,8 +15,8 @@ hero:
       text: Sett opp Copilot-appen
       link: /oppsett
 features:
-  - title: Designer
-    details: Åpner en kjørende app ved siden av samtalen. Du peker på det du vil endre, og ser forslaget med appens egne komponenter. Designer kan også arbeide i Figma.
+  - title: Los
+    details: Åpner en kjørende app ved siden av samtalen. Du peker på det du vil endre, og ser forslaget med appens egne komponenter. Los kan også arbeide i Figma.
     link: /designer
     linkText: For designere
   - title: Grillmester

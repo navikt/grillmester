@@ -185,13 +185,13 @@ class OpenCodeGenerationTest(unittest.TestCase):
         self.assertIn("    grill-inspektor: allow", grillmester)
         self.assertIn("    researcher: allow", grillmester)
 
-        designer = self.expected("agents/designer.md")
+        los = self.expected("agents/los.md")
         perspektiv = self.expected("agents/perspektiv.md")
-        self.assertIn('  bash:\n    "*": ask\n', designer)
-        self.assertNotIn("--cleanup-all", designer)
-        self.assertNotIn("  bash: allow", designer)
-        self.assertIn("    perspektiv: allow", designer)
-        self.assertIn("    researcher: allow", designer)
+        self.assertIn('  bash:\n    "*": ask\n', los)
+        self.assertNotIn("--cleanup-all", los)
+        self.assertNotIn("  bash: allow", los)
+        self.assertIn("    perspektiv: allow", los)
+        self.assertIn("    researcher: allow", los)
         self.assertIn("mode: subagent\nhidden: true", perspektiv)
         self.assertNotRegex(perspektiv.split("---", 2)[1], r"(?m)^model:")
         self.assertIn("  edit: deny", perspektiv)
@@ -201,7 +201,7 @@ class OpenCodeGenerationTest(unittest.TestCase):
         files, _ = GENERATOR.build_projection(ROOT)
 
         for agent_id in (
-            "designer",
+            "los",
             "doctor-who",
             "grill-inspektor",
             "grillmester",

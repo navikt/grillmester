@@ -88,7 +88,7 @@ class BuildOpenCodeBundleTest(unittest.TestCase):
         target_files = {
             "opencode.json": (b'{"$schema":"https://opencode.ai/config.json"}\n', 0o644),
         }
-        primary_agents = {"designer", "doctor-who", "grillmester"}
+        primary_agents = {"los", "doctor-who", "grillmester"}
         for agent_id in AGENT_IDS:
             mode = "primary" if agent_id in primary_agents else "subagent"
             target_files[f"agents/{agent_id}.md"] = (

@@ -38,7 +38,7 @@ CONFIG_SCHEMA_VERSION = 2
 CONFIG_FILE = "local.json"
 CLIENTS = frozenset({"copilot", "opencode"})
 CONTEXTS = frozenset({"focused", "full"})
-PUBLIC_AGENTS = frozenset({"grillmester", "designer", "doctor-who"})
+PUBLIC_AGENTS = frozenset({"grillmester", "los", "doctor-who"})
 FOCUSED_AGENT = "grillmester"
 COPILOT_SAFE_META_ARGUMENTS = frozenset(
     {("help",), ("version",)}
@@ -192,7 +192,7 @@ OPENCODE_LOCAL_ENVIRONMENT = {
 
 COPILOT_INHERIT_AGENTS = (
     "grillmester:grillmester",
-    "grillmester:designer",
+    "grillmester:los",
     "grillmester:doctor-who",
     "grillmester:grill-inspektor",
     "grillmester:researcher",

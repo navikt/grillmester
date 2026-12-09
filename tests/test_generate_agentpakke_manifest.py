@@ -46,7 +46,7 @@ class AgentpakkeManifestGenerationTest(unittest.TestCase):
                 "path": "plugin",
                 "primaryAgents": [
                     "grillmester",
-                    "designer",
+                    "los",
                     "doctor-who",
                 ],
             },
@@ -64,7 +64,7 @@ class AgentpakkeManifestGenerationTest(unittest.TestCase):
                     "path": "plugin",
                     "primaryAgents": [
                         "grillmester",
-                        "designer",
+                        "los",
                         "doctor-who",
                     ],
                 },
@@ -81,7 +81,7 @@ class AgentpakkeManifestGenerationTest(unittest.TestCase):
                     "path": "targets/opencode-v1",
                     "primaryAgents": [
                         "grillmester",
-                        "designer",
+                        "los",
                         "doctor-who",
                     ],
                 },

@@ -1809,7 +1809,7 @@ jobs:
                       expected_components[kind][component_id] = component_digest(
                           kind, component_id
                       )
-          if set(expected_components["agents"]) != {"designer", "doctor-who"}:
+          if set(expected_components["agents"]) != {"los", "doctor-who"}:
               fail("imported agent rights scope differs")
           if not expected_components["skills"] or scope["components"] != expected_components:
               fail("approval does not bind exact imported component IDs and digests")

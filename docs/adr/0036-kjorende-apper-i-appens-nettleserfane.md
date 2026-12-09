@@ -11,7 +11,7 @@ Erstatter Designverksted og Visual Companion, altså ADR 0017, 0019,
 Vi bygde et eget canvas for skisser og kjørende apper, med proxy, innspillsrunder,
 versjoner og lagrede rom. Copilot-appen har en innebygd nettleserfane med agentverktøy
 og Pick & Polish, som legger valgte elementer og områder i neste melding. I den første
-prøven endret Designer ekte React-kode i en midlertidig kopi og viste resultatet i
+prøven endret Los ekte React-kode i en midlertidig kopi og viste resultatet i
 samme fane. Vi skisser i all hovedsak på eksisterende apper, og der gir ekte
 komponenter bedre fidelitet enn håndskrevet HTML. Vi flytter derfor hele designflyten
 til nettleserfanen og fjerner Designverksted.
@@ -49,8 +49,8 @@ samme fane, ikke en egen motor eller skill.
   bare attributtene `value`, `password`, `token`, `secret` og `key`. Regelen om syntetiske
   data må bære dette alene.
 - Mandatgrensen blir en instruks og en eid kopi, ikke en teknisk sperre, og appøkter kjører
-  i ekte checkout. Målt med en liten modell i CLI hoppet Designer over skillen i 4 av 4 kjøringer av
-  «vis meg appen», og rene endringsønsker kunne gå rett i prosjektet. Designer forhåndslaster
+  i ekte checkout. Målt med en liten modell i CLI hoppet Los over skillen i 4 av 4 kjøringer av
+  «vis meg appen», og rene endringsønsker kunne gå rett i prosjektet. Los forhåndslaster
   derfor skillen med `skills`-feltet og har regelen øverst og nederst i prompten. Da var
   prosjektet urørt i 22 av 23 kjøringer. Sterkere modeller og selve appen er ikke målt.
 - Stegene hver kjøring trenger, ligger i `SKILL.md` med fullføringskriterier, og referansen
