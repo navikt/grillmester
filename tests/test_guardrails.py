@@ -47,8 +47,8 @@ FLOORS = (
         "external-research capability fallback",
     ),
     (
-        "agents/designer.agent.md",
-        "DESIGNER_INLINE_IMPLEMENTATION_FLOOR",
+        "agents/los.agent.md",
+        "LOS_INLINE_IMPLEMENTATION_FLOOR",
         "inline-implementation boundary",
     ),
     (

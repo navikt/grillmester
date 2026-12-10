@@ -8,26 +8,6 @@
     "skills": "plugin/skills"
   },
   "agents": {
-    "designer": {
-      "mode": "primary",
-      "hidden": false,
-      "skillAccess": "allow-with-manual-ask",
-      "permission": {
-        "edit": "ask",
-        "bash": {
-          "*": "ask"
-        },
-        "webfetch": "ask",
-        "websearch": "ask",
-        "todowrite": "ask",
-        "question": "allow",
-        "task": {
-          "*": "deny",
-          "perspektiv": "allow",
-          "researcher": "allow"
-        }
-      }
-    },
     "doctor-who": {
       "mode": "primary",
       "hidden": false,
@@ -71,6 +51,26 @@
         "task": {
           "*": "deny",
           "grill-inspektor": "allow",
+          "researcher": "allow"
+        }
+      }
+    },
+    "los": {
+      "mode": "primary",
+      "hidden": false,
+      "skillAccess": "allow-with-manual-ask",
+      "permission": {
+        "edit": "ask",
+        "bash": {
+          "*": "ask"
+        },
+        "webfetch": "ask",
+        "websearch": "ask",
+        "todowrite": "ask",
+        "question": "allow",
+        "task": {
+          "*": "deny",
+          "perspektiv": "allow",
           "researcher": "allow"
         }
       }

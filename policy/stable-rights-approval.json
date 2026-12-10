@@ -5,8 +5,8 @@
         "role": "Grillmester repository maintainer",
         "team": "Team eSyfo"
       },
-      "date": "2026-11-20",
-      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#144",
+      "date": "2026-12-09",
+      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#151",
       "status": "approved"
     },
     "organizationalRights": {
@@ -14,8 +14,8 @@
         "role": "Hovmester repository owner",
         "team": "Team eSyfo"
       },
-      "date": "2026-11-20",
-      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#144",
+      "date": "2026-12-09",
+      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#151",
       "status": "approved"
     }
   },
@@ -23,23 +23,23 @@
   "scope": {
     "components": {
       "agents": {
-        "designer": "bac9b501e23887043e14b8a7af02f5add020ac0685ef2e7eb46a0bb5b7fd1dc8",
-        "doctor-who": "601c934a774053d5f7152aa99984699b018d5fc88f317d0ee6b121ecdd076af1"
+        "doctor-who": "601c934a774053d5f7152aa99984699b018d5fc88f317d0ee6b121ecdd076af1",
+        "los": "308202480ce6ad3877e8edcfe976fb3bbd460d8e34bef80f66d29d5078081292"
       },
       "skills": {
         "accessibility-review": "0e9e4057c5cbcde016fb9abba58d0fe32bd152fc0861a0e8fa3931547a9a3af2",
         "architecture-review": "19194e2172d0cc0ce07f8a055cfca7ab94b890a577231147b9c4ea5a6ec9b8e7",
-        "design-prototype": "65d76a2354efd4c16e9c0b6a4e1b254d063d7ac84f993a321e9dd693b8e1efff",
+        "design-prototype": "85e98448adce1bb08c5b760277f29cb0e710fbc8bfe61627d89c8f8b86024aed",
         "doctor": "63a192a18f3b748ddee404a73936a14c045776326825360517fd332e824e579a",
         "dulting": "2211ddeeec736cffb3f2eeaa4e8f3ecf5e5950ac741699f9ccee893f89af1c42",
         "produktledelse": "2a77ac3d0cf98878e8a0df3c23d250b881fe2873e7cea0e6f833432783cbef0f"
       }
     },
-    "contentLockSha256": "7da54f1971f1e98c2ae5874ad921424ed4658793ff209684140b31e16f768137",
+    "contentLockSha256": "fe054b7e7a0a38fde655c8bd7d3dd3ec283a790d3138eced10f582b1d9377467",
     "hovmester": {
       "repository": "navikt/hovmester",
       "revision": "48483bf32c2b6f89c31e7d50e25b5fe6fac45ca2"
     },
-    "provenanceSha256": "152c38b9e28e77167eb98cca46e57e6cd199d96e3366c9aabdb5ffcdac75c5e7"
+    "provenanceSha256": "ae339df673ede361ba8164453d06b2368260d7bdc3968070471d20b06bfe2075"
   }
 }

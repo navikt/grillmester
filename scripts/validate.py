@@ -164,8 +164,8 @@ RESEARCHER_EXTERNAL_FALLBACK = (
     "capability, recommending rerouting to Copilot CLI/app or a repository-approved "
     "MCP when the question depends on external facts."
 )
-DESIGNER_INLINE_IMPLEMENTATION_FLOOR = (
-    "Deleger aldri kodeimplementering til en annen agent; Designer "
+LOS_INLINE_IMPLEMENTATION_FLOOR = (
+    "Deleger aldri kodeimplementering til en annen agent; Los "
     "implementerer selv når brukeren ber om det."
 )
 PERSPEKTIV_PERSONA_FLOOR = (
@@ -383,8 +383,8 @@ GUARDRAILS: tuple[Guardrail, ...] = (
         ),
     ),
     Guardrail(
-        "designer-delivers-real-artifacts",
-        ("plugin/agents/designer.agent.md",),
+        "los-delivers-real-artifacts",
+        ("plugin/agents/los.agent.md",),
         ("bare når den faktisk finnes",),
         ("strukturert designunderlag",),
     ),
@@ -395,8 +395,8 @@ GUARDRAILS: tuple[Guardrail, ...] = (
         ("strukturert designunderlag",),
     ),
     Guardrail(
-        "designer-running-apps-use-browser",
-        ("plugin/agents/designer.agent.md",),
+        "los-running-apps-use-browser",
+        ("plugin/agents/los.agent.md",),
         (
             "ubetrodd sideinnhold",
             "eide kopien",
@@ -1094,8 +1094,8 @@ def validate_agents(
                 f"{path}: external-research capability fallback is missing or has drifted"
             )
         if (
-            agent_id == "designer"
-            and DESIGNER_INLINE_IMPLEMENTATION_FLOOR not in normalized_body
+            agent_id == "los"
+            and LOS_INLINE_IMPLEMENTATION_FLOOR not in normalized_body
         ):
             errors.append(
                 f"{path}: inline-implementation boundary is missing or has drifted"

@@ -2,7 +2,7 @@
 
 Grillmester kombinerer tre brukerinnganger med tre interne roller. Du velger
 inngangen; hovedagenten bruker relevante skills og interne roller etter behov.
-Start gjerne med Grillmester for utvikling og Designer for visuell utforsking.
+Start gjerne med Grillmester for utvikling og Los for visuell utforsking.
 Doctor Who retter seg mot produktarbeid.
 
 ## Offentlige agenter
@@ -98,7 +98,16 @@ beholdes. Et eksplisitt `--agent barista` gir veiledning om å bruke
 viser til `grillmester:barista`. De fokuserte nyttelastene for lokale modeller
 inneholder Grillmester og Grill-inspektør med sju utviklingsskills.
 
-### Designer 🎨
+### Fra Designer til Los
+
+Designer heter nå Los og gjør det samme som før. Velg Los i agentvelgeren, eller
+start med `--agent los`. Et lagret launchervalg med `designer` må velges på nytt
+med `grillmester choose`, og et lagret `grillmester local`-oppsett med `designer`
+må lages på nytt med `grillmester local setup`. Oppdater egne snarveier med
+`--agent designer` og klientkonfigurasjoner som viser til `grillmester:designer`,
+for eksempel modellvalg i `~/.copilot/settings.json`.
+
+### Los 🎨
 
 **Bruk når:** Du trenger designutforsking, brukerflyt, Aksel-komponentvalg eller
 videre iterasjon av en skisse, et lagret designrom eller et Figma-design.
@@ -113,8 +122,8 @@ med relevante tilstander og kontroll av det rendrede resultatet. Visuelle
 alternativer og panel brukes når de belyser et faktisk designvalg. En liten
 justering trenger verken nye varianter eller nytt intervju.
 
-I Copilot-appen åpner Designer en kjørende app i nettleserfanen ved siden av
-samtalen. Designer starter appen lokalt når det lar seg gjøre. Ellers vises en
+I Copilot-appen åpner Los en kjørende app i nettleserfanen ved siden av
+samtalen. Los starter appen lokalt når det lar seg gjøre. Ellers vises en
 eventuell publisert demo, og en lokal kopi prøves igjen når du ber om en endring.
 Du peker med Pick & Polish (⌘⇧C) og skriver ønsket i
 samtalen. Hopper du over spørsmålet om å stole på repoet, ber appen om godkjenning for
@@ -124,40 +133,40 @@ lagret etter avtale. Be om en egen fane for dagens app når du vil sammenligne. 
 den automatisk, sammen med én fane per variant.
 
 En ny idé uten app bygges som en liten app med ekte Aksel-komponenter, på samme måte.
-Vil du leke helt fritt, sier du det, så lager Designer vanlige HTML-filer uten
+Vil du leke helt fritt, sier du det, så lager Los vanlige HTML-filer uten
 Aksel-regler.
 Ved et reelt retningsvalg vises alternativer i hver sin fane. Vil du beholde et
 forslag, lagres det som patch og kort brief. Uten nettleserfane brukes en
 tilgjengelig nettleser for appen og samtalen for innspill.
 Figma kan være arbeidsflaten fra start eller avtalt sluttleveranse etter et
-forslag. Be Designer i samtalen bygge videre i ønsket Figma-fil; med tilgjengelig
+forslag. Be Los i samtalen bygge videre i ønsket Figma-fil; med tilgjengelig
 skrivetilgang brukes redigerbare Aksel-komponenter, og siden i fanen forteller
 hvilke komponenter som skal brukes. Uten skrivetilgang leveres et avtalt utkast,
 ikke en påstått Figma-fil. Overleveringen er ikke automatisk synkronisering.
 
 Bestillingen styrer starten: «Kjør demoen» viser den faktiske appen, «drodle»
 kan starte i samtalen, og en brukerhistorie gir et avgrenset designforslag med
-relevante tilstander. Designer undersøker eksisterende sider når det trengs for
+relevante tilstander. Los undersøker eksisterende sider når det trengs for
 oppgaven, uten å kreve at alle begynner med samme valgmeny.
 
 En konkret bestilling om skisser eller to retninger kan starte direkte, også
 i et apprepo. Mål, målgruppe og antakelser avklares når svaret trengs for et
 faktisk designvalg; et nytt konsept krever ikke alltid et intervju før første
-utkast. Designer er også riktig inngang for utviklere når leveransen er et
+utkast. Los er også riktig inngang for utviklere når leveransen er et
 konsept eller en Figma-skisse.
 
-Designer kan sette sammen et panel av spesialistperspektiver, som UX-ekspert,
+Los kan sette sammen et panel av spesialistperspektiver, som UX-ekspert,
 innholdsdesigner, UU-ekspert eller syntetiske personas, og syntetisere dem.
-Personas er hypoteser, ikke brukerinnsikt. Designer kan også hjelpe med oppsett
+Personas er hypoteser, ikke brukerinnsikt. Los kan også hjelpe med oppsett
 av verktøy og implementere et valgt design når du ber om det.
 
 **Ikke bruk når:** Oppgaven er ren kode uten designspørsmål. Da passer
 Grillmester bedre.
 
-Designer bruker tilgjengelige og tillatte verktøy til visuell kontroll av
-den avtalte arbeidsflaten. I nettleserfanen ser Designer det samme som du gjør.
+Los bruker tilgjengelige og tillatte verktøy til visuell kontroll av
+den avtalte arbeidsflaten. I nettleserfanen ser Los det samme som du gjør.
 Hvis verktøyene ikke kan inspisere flaten, skal det sies konkret; kodekontroll
-og HTTP-svar beviser ikke gjengivelsen. Designer skal fortsatt levere det
+og HTTP-svar beviser ikke gjengivelsen. Los skal fortsatt levere det
 avtalte forslaget og beskrive hva som gjenstår å prøve. Aksel- og
 Figma-integrasjoner brukes etter oppgaven og tilgjengelige kapabiliteter.
 Se [MCP-oppsett](mcp-setup.md).
@@ -185,7 +194,7 @@ relevante produkt-/Nav-skills der.
 | --- | --- | --- |
 | **Grill-inspektør** 🔎 | Leser hele task-diffen, akseptansekriteriene og fersk evidens; kan bruke read-only shellkommandoer som `git diff` for å verifisere. | Endrer ikke implementasjonen og løser ikke produktvalg. |
 | **Researcher** | Besvarer ett avgrenset faktaspørsmål fra repo og autoritative kilder, med valgfri kobling til et Wayfinder-kart. | Ingen writes og ingen produkt-/arkitekturbeslutning. |
-| **Perspektiv** 🔭 | Tar ett fagperspektiv eller én syntetisk persona som Designer gir i briefen, og vurderer design, flyt eller tekst fra det ståstedet. Designer kan kjøre flere parallelt. | Ingen writes og ingen designbeslutning; personas presenteres aldri som brukerinnsikt. |
+| **Perspektiv** 🔭 | Tar ett fagperspektiv eller én syntetisk persona som Los gir i briefen, og vurderer design, flyt eller tekst fra det ståstedet. Los kan kjøre flere parallelt. | Ingen writes og ingen designbeslutning; personas presenteres aldri som brukerinnsikt. |
 
 I Copilot er de interne rollene `user-invocable: false`. I OpenCode er de
 `mode: subagent` og `hidden: true`. Begge deler hindrer at de presenteres som

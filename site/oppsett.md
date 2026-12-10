@@ -68,13 +68,13 @@ Et prosjekt er et repo du har lagt til i appen. Navs regler krever at agenter so
 
 Skillen lager først en plan og forklarer hva som blir endret. Ingenting skrives før du bekrefter i samtalen. Endringen gjelder nye økter, så skillen kontrollerer oppsettet i en ny økt etterpå. Den bruker Python, som følger med kommandolinjeverktøyene fra steg 3.
 
-Underveis spør den om du bygger, tester eller kjører apper lokalt. Svar ja hvis du skal bruke Designer-agenten med en kjørende app. Da må sandkassen slippe gjennom tilkoblinger til din egen maskin, og skillen forklarer hva det betyr for GitHub-tokenet før du bekrefter.
+Underveis spør den om du bygger, tester eller kjører apper lokalt. Svar ja hvis du skal bruke Los, agenten for design, med en kjørende app. Da må sandkassen slippe gjennom tilkoblinger til din egen maskin, og skillen forklarer hva det betyr for GitHub-tokenet før du bekrefter.
 
 Nye prosjekter starter uten sandkasse. Gjør dette steget på nytt hver gang du legger til et prosjekt i appen.
 
 ## 7. Velg agent
 
-Start en ny økt i prosjektet og velg **Designer**, **Grillmester** eller **Doctor Who**.
+Start en ny økt i prosjektet og velg **Los**, **Grillmester** eller **Doctor Who**.
 
 Første gang du åpner et repo, spør appen om du stoler på det. Velg å stole på repoer du kjenner. Hopper du over spørsmålet, ber appen om godkjenning for hver handling.
 

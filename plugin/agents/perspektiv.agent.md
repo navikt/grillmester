@@ -1,6 +1,6 @@
 ---
 name: perspektiv
-description: "Internal read-only specialist perspective for Designer. Takes on exactly one caller-defined expert role or synthetic persona and critiques the supplied design, flow, or copy from that viewpoint; the caller runs several in parallel and owns the synthesis."
+description: "Internal read-only specialist perspective for Los. Takes on exactly one caller-defined expert role or synthetic persona and critiques the supplied design, flow, or copy from that viewpoint; the caller runs several in parallel and owns the synthesis."
 model: "claude-opus-5.5"
 user-invocable: false
 disable-model-invocation: false

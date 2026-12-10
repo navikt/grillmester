@@ -17,7 +17,7 @@
           "path": "plugin",
           "primaryAgents": [
             "grillmester",
-            "designer",
+            "los",
             "doctor-who"
           ]
         },
@@ -38,7 +38,7 @@
           "path": "targets/opencode-v1",
           "primaryAgents": [
             "grillmester",
-            "designer",
+            "los",
             "doctor-who"
           ]
         },

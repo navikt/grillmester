@@ -6,11 +6,11 @@ Bruk bare servere som står i [Navs verktøykatalog](https://ki-utvikling.nav.no
 
 ## Hvilke trenger du?
 
-Designere trenger Figma for å arbeide i Figma. Utviklere kobler til Nais når agenten skal lese fra plattformen. Aksel er valgfri, for agenten slår opp i de installerte pakkene og på aksel.nav.no uten serveren.
+Designere trenger Figma når Los skal arbeide i Figma. Utviklere kobler til Nais når agenten skal lese fra plattformen. Aksel er valgfri, for agenten slår opp i de installerte pakkene og på aksel.nav.no uten serveren.
 
 | Server | Koble til når | Uten den |
 | :--- | :--- | :--- |
-| Figma | Designer-agenten skal lese eller lage Figma-skisser | Agenten lager et utkast, og Figma-fila står urørt |
+| Figma | Los skal lese eller lage Figma-skisser | Los lager et utkast, og Figma-fila står urørt |
 | Aksel | du vil ha oppslag i komponenter, props, tokens og ikoner | Agenten henter det samme fra [aksel.nav.no](https://aksel.nav.no) |
 | Nais | du kjører `/security-triage`, eller agenten skal lese fra Nais | Sikkerhetstriagen sier hvilke arbeidslaster som ikke er sjekket |
 | Playwright | klienten mangler nettleserfane, som Copilot CLI | Trengs ikke i Copilot-appen |
@@ -38,9 +38,9 @@ Serveren står etterpå under **MCP Servers** i samme fane. Bryteren til høyre 
 
 Figma ber deg logge inn og godkjenne tilgangen første gang.
 
-Designer-agenten leser fra Figma uten å spørre. Den oppretter eller endrer en Figma-fil bare når du har bedt om det.
+Los leser fra Figma uten å spørre. Den oppretter eller endrer en Figma-fil bare når du har bedt om det.
 
-Viser appen Figma som tilkoblet uten at agenten finner verktøyene, velger du Figma-integrasjonen i meldingen og prøver igjen.
+Viser appen Figma som tilkoblet uten at Los finner verktøyene, velger du Figma-integrasjonen i meldingen og prøver igjen.
 
 ### Aksel
 

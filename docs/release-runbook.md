@@ -350,7 +350,7 @@ Changes can merge to `main` without being released. To roll them out:
    prerelease belongs to finalises it (`0.5.0-rc.1` + `minor` is `0.5.0`). Build metadata is not accepted, and a
    version must never be reused for different payload bytes. The script
    updates `plugin/plugin.json` and regenerates every derived target.
-2. When the change touches rights-scoped imported content (Designer, Doctor
+2. When the change touches rights-scoped imported content (Los, Doctor
    Who or a Hovmester-imported skill), the script refuses until the stable
    rights journal is rebound. Rerun it with the pull request that reviews that
    content:

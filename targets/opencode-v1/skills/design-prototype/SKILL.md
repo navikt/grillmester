@@ -47,8 +47,8 @@ stopper arbeidet.
    ```bash
    COPY="$(mktemp -d "${TMPDIR:-/tmp}/<kort-navn>.XXXXXX")"; echo "$COPY"
    git ls-files -z | rsync -a --from0 --exclude=.cplt.toml --files-from=- ./ "$COPY/"
-   cd "$COPY" && git init -q && git config user.name Designer
-   git config user.email designer@example.invalid && git config commit.gpgsign false
+   cd "$COPY" && git init -q && git config user.name Los
+   git config user.email los@example.invalid && git config commit.gpgsign false
    git add -A && git commit -qm Utgangspunkt --no-verify
    ```
 

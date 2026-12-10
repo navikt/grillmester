@@ -93,7 +93,7 @@ class FocusedContextGenerationTest(unittest.TestCase):
             )
 
     def test_focused_references_reject_absent_roles_for_both_clients(self) -> None:
-        for reference in ("Kokk", "`researcher`", "`grillmester:designer`", "Barista"):
+        for reference in ("Kokk", "`researcher`", "`grillmester:los`", "Barista"):
             for client in ("opencode", "copilotCli"):
                 with self.subTest(client=client, reference=reference):
                     with self.assertRaisesRegex(GENERATOR.ProjectionError, "absent"):

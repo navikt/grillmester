@@ -141,7 +141,7 @@ class PackageValidationTest(unittest.TestCase):
 
     def test_boolean_agent_description_is_rejected(self) -> None:
         self.replace_frontmatter(
-            "plugin/agents/designer.agent.md", "description", "true"
+            "plugin/agents/los.agent.md", "description", "true"
         )
         self.assert_error("description must be a non-empty string")
 
@@ -237,7 +237,7 @@ class PackageValidationTest(unittest.TestCase):
 
     def test_all_public_agents_use_the_runtime_toolset(self) -> None:
         lock = self.load_json("policy/content-lock.json")
-        for agent_id in ("grillmester", "designer", "doctor-who"):
+        for agent_id in ("grillmester", "los", "doctor-who"):
             with self.subTest(agent=agent_id):
                 self.assertEqual("runtime-all", lock["agents"][agent_id]["toolPolicy"])
                 self.assertNotIn("tools", lock["agents"][agent_id])
@@ -280,8 +280,8 @@ class PackageValidationTest(unittest.TestCase):
             "include-custom-instructions is not part of the reviewed agent contract"
         )
 
-    def test_designer_runtime_all_rejects_a_partial_tool_matrix(self) -> None:
-        path = self.root / "plugin/agents/designer.agent.md"
+    def test_los_runtime_all_rejects_a_partial_tool_matrix(self) -> None:
+        path = self.root / "plugin/agents/los.agent.md"
         path.write_text(
             path.read_text(encoding="utf-8").replace(
                 "disable-model-invocation: true\n",
@@ -312,7 +312,7 @@ class PackageValidationTest(unittest.TestCase):
             self.assertEqual("deny", opencode["perspektiv"]["permission"][permission])
         self.assertEqual(
             {"*": "deny", "perspektiv": "allow", "researcher": "allow"},
-            opencode["designer"]["permission"]["task"],
+            opencode["los"]["permission"]["task"],
         )
 
     def test_agent_roster_drift_is_rejected(self) -> None:
@@ -656,7 +656,7 @@ class PackageValidationTest(unittest.TestCase):
         )
 
     def test_preloaded_skill_must_exist(self) -> None:
-        path = self.root / "plugin/agents/designer.agent.md"
+        path = self.root / "plugin/agents/los.agent.md"
         path.write_text(
             path.read_text(encoding="utf-8").replace(
                 "skills:\n  - design-prototype", "skills:\n  - missing-skill"
@@ -675,7 +675,7 @@ class PackageValidationTest(unittest.TestCase):
         self.assert_error("dangling Grillmester prose component reference")
 
     def test_unknown_short_skill_calls_are_rejected(self) -> None:
-        path = self.root / "plugin/agents/designer.agent.md"
+        path = self.root / "plugin/agents/los.agent.md"
         original = path.read_text(encoding="utf-8")
         for instruction in (
             "Load `desing-prototype` through the native skill tool.",
@@ -686,7 +686,7 @@ class PackageValidationTest(unittest.TestCase):
                 self.assert_error("dangling skill invocation: desing-prototype")
 
     def test_retired_prefixed_skill_calls_are_rejected(self) -> None:
-        path = self.root / "plugin/agents/designer.agent.md"
+        path = self.root / "plugin/agents/los.agent.md"
         path.write_text(
             path.read_text(encoding="utf-8")
             + "\nLoad `grillmester-design-prototype` through the native skill tool.\n",

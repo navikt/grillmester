@@ -139,10 +139,10 @@ requires a Nav legal/brand decision or a rename before stable promotion.
 
 Imported agents:
 
-- `designer`, `doctor-who`
+- `designer`, shipped as `los`; `doctor-who`
 
-Hovmester's internal `konditor` agent and Designer's delegated source-code
-prototype phase are intentionally excluded. Grillmester's Designer implements
+Hovmester's internal `konditor` agent and Hovmester Designer's delegated source-code
+prototype phase are intentionally excluded. Grillmester's Los implements
 inline only when the user asks and never delegates implementation to another
 agent.
 
@@ -433,6 +433,18 @@ the Hovmester-imported rights scope changes. The rights journal binds the
 updated content lock and this provenance record while preserving the underlying
 decision in #56.
 
+PR [#151](https://github.com/navikt/grillmester/pull/151) reviews the rename of the
+imported `designer` agent to `los`, shown as Los. Designer was a generic placeholder
+name. The change renames the agent's ID, file and heading and the references to it in
+the content lock, the generators, the launchers and the documentation. Within the
+rights scope it changes the agent's references to itself and the commit identity of the
+owned copy in `design-prototype`, from `Designer` to `Los`. The agent's behavior, model,
+tools, preloaded skills and source lineage are unchanged, and the content lock keeps the
+Hovmester source path `.github/agents/designer.agent.md`. It adds no third-party
+material. The new name is outside the naming scope of #56, so the review in #151 also
+covers the name `los`. The rights journal binds the renamed content, the content lock
+and this provenance record while preserving the underlying decision in #56.
+
 Imported skills:
 
 - `accessibility-review`, `produktledelse`, `dulting`; `okr`, `team-status` and
@@ -467,7 +479,7 @@ preview and approval. All three public roles intentionally inherit the
 runtime's broad tool surface, matching the piloted Hovmester/Budstikka model
 and avoiding a drifting matrix of client-specific aliases. Their behavioral
 contracts remain narrower: Doctor Who neither delegates nor uses shell
-commands. Designer delegates only to Perspektiv and Researcher and never
+commands. Los delegates only to Perspektiv and Researcher and never
 delegates code implementation; it uses edit/execute for design work, approved
 tool setup, and implementation the user asks for. Design proposals are edits
 in an owned copy of the app, never in the original project.

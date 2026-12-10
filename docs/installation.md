@@ -254,7 +254,7 @@ lagre defaulten uten å starte en klientsesjon.
 For scripts eller en enkelt avvikende sesjon kan valget oppgis eksplisitt:
 
 ```bash
-grillmester --client copilot --agent designer
+grillmester --client copilot --agent los
 grillmester --client opencode --agent doctor-who
 ```
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "protocolVersion": "1.1",
+  "protocolVersion": "1.2",
   "evidenceType": "macos-client-validation",
   "platform": "macOS",
   "synthetic": false,
@@ -76,7 +76,7 @@
           "deviations": []
         },
         {
-          "scenario": "role-designer",
+          "scenario": "role-los",
           "result": "<PASS|FAIL|UNVERIFIED>",
           "observedTools": [],
           "observedApprovals": [],
@@ -158,7 +158,7 @@
           "deviations": []
         },
         {
-          "scenario": "role-designer",
+          "scenario": "role-los",
           "result": "<PASS|FAIL|UNVERIFIED>",
           "observedTools": [],
           "observedApprovals": [],
@@ -240,7 +240,7 @@
           "deviations": []
         },
         {
-          "scenario": "role-designer",
+          "scenario": "role-los",
           "result": "<PASS|FAIL|UNVERIFIED>",
           "observedTools": [],
           "observedApprovals": [],

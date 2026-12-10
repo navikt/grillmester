@@ -478,9 +478,9 @@ def _hovmester_component_digests(source_repo: Path) -> dict[str, dict[str, str]]
                 else source_repo / "plugin/skills" / component_id
             )
             result[kind][component_id] = _component_digest(component_path)
-    if set(result["agents"]) != {"designer", "doctor-who"}:
+    if set(result["agents"]) != {"los", "doctor-who"}:
         raise ReleaseContractError(
-            "rights scope must contain exactly the imported Designer and Doctor Who agents"
+            "rights scope must contain exactly the imported Los and Doctor Who agents"
         )
     if not result["skills"]:
         raise ReleaseContractError("rights scope contains no Hovmester-imported skills")

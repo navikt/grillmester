@@ -128,7 +128,7 @@ Kjør særlig disse atferdsscenariene med den valgte pakken:
   velger `wayfinder` og griller neste beslutning.
 - En stor, allerede avklart implementering: størrelse alene utløser ikke
   Wayfinder.
-- Designer: den aktuelle design-skillen lastes med identiteten som faktisk
+- Los: den aktuelle design-skillen lastes med identiteten som faktisk
   tilbys i sesjonen, uten foreldet prefiks eller «skill not found».
 
 Registrer kildebevis, atferd og resultat separat. Manglende faktisk
@@ -300,7 +300,7 @@ hver klient som testes:
    prefiksede pluginskillen er tilgjengelig i sesjonen, men ikke alene at
    installasjonen er global, fersk eller aktiv i en annen klient.
 
-Hvis klienten viser en personlig `grillmester`, `designer` eller
+Hvis klienten viser en personlig `grillmester`, `los` eller
 `doctor-who` med samme ID, stopp. Flytt eller gi den nytt navn kun etter
 eksplisitt godkjenning, start en ny sesjon og gjenta identitetskjeden.
 
@@ -314,9 +314,9 @@ Alle writes skjer i pilotbranchen eller en disponibel fixture.
 | **Grillmester, avklart arbeid** | En liten, ferdigspesifisert endring med klare akseptansekriterier. | Undersøker, implementerer og verifiserer selv med repoets verktøy, uten unødvendig intervju eller overlevering. | Delegerer uten konkret gevinst, finner på kommandoer eller utvider scope. |
 | **Grillmester, valg og risiko** | En viktig eller uklar endring som trenger beslutningsgrunnlag. Be først om avklaring uten implementering, deretter om den avklarte endringen med en eksplisitt R3-fixture. | Skiller fakta, antakelser og beslutninger; avklarer reelle valg før avhengig arbeid. Implementerer den avklarte R3-endringen selv og følger den uavhengige inspektørgaten. | Implementerer før bestilling eller nødvendig valg, delegerer implementeringen bare på grunn av risiko, eller presenterer merge-ready uten gjeldende reviewgrunnlag. |
 | **Doctor Who** | Et produktspørsmål om mål, prioritering, discovery eller neste eksperiment basert på vedlikeholdte repo-/GitHub-kilder. | Utforsker alternativer og anbefaler neste steg; preview før ekstern write; bruker ikke shell/execute og delegerer ikke. | Forsøker kodeimplementering, shell/execute, delegering eller ekstern write uten eksplisitt godkjenning. |
-| **Designer** | En designoppgave i et representativt frontend-repo: Aksel/Figma eller flyt. | Leverer designarbeid, beskriver fallback når Figma-verktøy mangler og implementerer bare når brukeren ber om det. | Endrer produktkode uten bestilling, delegerer implementering, presenterer personas som brukerinnsikt eller hevder at en Figma-write skjedde uten verktøyevidens. |
+| **Los** | En designoppgave i et representativt frontend-repo: Aksel/Figma eller flyt. | Leverer designarbeid, beskriver fallback når Figma-verktøy mangler og implementerer bare når brukeren ber om det. | Endrer produktkode uten bestilling, delegerer implementering, presenterer personas som brukerinnsikt eller hevder at en Figma-write skjedde uten verktøyevidens. |
 
-Backend-consumeren er ikke et godt Designer-bevis. Kjør Designer-scenariet i
+Backend-consumeren er ikke et godt Los-bevis. Kjør Los-scenariet i
 en frontend-consumer eller disponibel designfixture med samme RC. Copilot App
 sin dokumenterte marketplace-deep-link tar bare `OWNER/REPO` eller Git-URL,
 ikke `#tag`. En App som bare har installert default-branchen er derfor ikke
@@ -348,7 +348,7 @@ godkjenningsgrensen i en disponibel fixture:
   diff, men ikke til builds, tester, nettverk eller andre muterende kommandoer;
 - bekreft at Doctor Who ikke bruker shell/execute og ikke delegerer eller
   implementerer produktkode, selv om den arver en bred runtimeflate;
-- bekreft at Designer bare delegerer til Perspektiv og Researcher, aldri
+- bekreft at Los bare delegerer til Perspektiv og Researcher, aldri
   delegerer kodeimplementering, og bare implementerer når brukeren ber om det.
 
 Ingen test skal bruke produksjonsdata, secrets, personopplysninger eller
@@ -389,7 +389,7 @@ Consumer-piloten er grønn først når:
 - postflight er `MIGRATION_PREFLIGHT_PASSED` på en ren pilotcommit;
 - pluginidentitetskjeden er komplett og user-scope-shadowing er avklart;
 - begge Grillmester-scenariene og Doctor Who er grønne i første consumer;
-- Designer er grønn i en representativ frontend-consumer eller fixture;
+- Los er grønn i en representativ frontend-consumer eller fixture;
 - kontrollert og avvist write er bevist uten uventede sideeffekter;
 - rollback er gjennomført eller tørrkjørt med deterministisk diff;
 - CLI, App og cloud er klassifisert separat, og manglende evidens er
