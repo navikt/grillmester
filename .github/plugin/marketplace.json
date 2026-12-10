@@ -5,18 +5,18 @@
   },
   "metadata": {
     "description": "A Copilot agent team for clarified software delivery, design, product work, and Nav specialist capabilities.",
-    "version": "0.18.0"
+    "version": "0.19.0"
   },
   "plugins": [
     {
       "name": "grillmester",
       "description": "Software delivery, design, and product work with one task owner, on-demand skills, and optional independent specialists.",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "source": {
         "source": "github",
         "repo": "navikt/grillmester",
         "path": "plugin",
-        "sha": "9a2f3b84cec0b1bdad2582cb6254e25372c532e2"
+        "sha": "ba6cf3c2f39dd8c00ef3e4312366a3f8ad2d3304"
       }
     }
   ]
