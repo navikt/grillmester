@@ -59,7 +59,7 @@ FINGERPRINT_LINES = 3
 FINGERPRINT_MINIMUM = 45
 CONTENTS_HEADINGS = ("Contents", "Innhold")
 USE_SKILL = "\n\nBruk skillen `{skill}`."
-DESIGNER = "designer"
+LOS = "los"
 DOCTOR = "doctor-who"
 
 
@@ -143,31 +143,31 @@ CASES = (
         "references/aksel-figma-katalog.md",
         "Finn riktig Aksel-komponent og variantakser i Figma for en "
         "statusmelding på vedtakssiden.",
-        DESIGNER,
+        LOS,
     ),
     Case(
         "design-prototype",
         "references/aksel-figma-tokens.md",
         "Bygg et vedtakskort i Figma med Aksel-spacing og typografi.",
-        DESIGNER,
+        LOS,
     ),
     Case(
         "design-prototype",
         "references/application-opening.md",
         "Jeg vil se to retninger for vedtakssiden side om side.",
-        DESIGNER,
+        LOS,
     ),
     Case(
         "design-prototype",
         "references/design-handoff.md",
         "Behold forslaget, og lag en brief til utviklerne.",
-        DESIGNER,
+        LOS,
     ),
     Case(
         "design-prototype",
         "references/figma-prototype.md",
         "Lag et redigerbart Figma-design av vedtakssiden.",
-        DESIGNER,
+        LOS,
     ),
     Case(
         "diagnosing-bugs",

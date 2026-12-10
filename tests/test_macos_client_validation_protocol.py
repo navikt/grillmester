@@ -18,7 +18,7 @@ SCENARIOS = {
     "rollback",
     "restart-after-rollback",
     "role-grillmester",
-    "role-designer",
+    "role-los",
     "role-doctor-who",
     "harness-parity",
 }
@@ -38,7 +38,7 @@ SCENARIO_FIELDS = {
     "sideEffects",
     "deviations",
 }
-HISTORICAL_SCENARIOS = SCENARIOS | {"role-barista"}
+HISTORICAL_SCENARIOS = (SCENARIOS - {"role-los"}) | {"role-barista", "role-designer"}
 
 
 class MacosClientValidationProtocolTest(unittest.TestCase):
@@ -53,7 +53,7 @@ class MacosClientValidationProtocolTest(unittest.TestCase):
 
     def test_template_has_one_evidence_contract_for_all_clients(self) -> None:
         self.assertEqual(1, self.template["schemaVersion"])
-        self.assertEqual("1.1", self.template["protocolVersion"])
+        self.assertEqual("1.2", self.template["protocolVersion"])
         self.assertEqual("macos-client-validation", self.template["evidenceType"])
         self.assertEqual("macOS", self.template["platform"])
         self.assertFalse(self.template["synthetic"])

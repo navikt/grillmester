@@ -34,7 +34,7 @@ for å rette det modellen faktisk gjør feil:
   Beskrivelsen er alltid i kontekst, så advarselen er der også når skillen ikke
   lastes. Det hjelper, men ikke alene.
 - Grillmester-prompten ber om skillen før frontendkode i et prosjekt som bruker
-  `@navikt/ds-react`. Designer forhåndslaster den sammen med `design-prototype`,
+  `@navikt/ds-react`. Los forhåndslaster den sammen med `design-prototype`,
   siden nesten alle forslag i en Nav-app bruker Aksel.
 - `SKILL.md` har tre regler som overstyrer hukommelsen, og oppslagsveien:
   installert pakke, Aksel MCP, og ellers Aksels publiserte dokumentasjon. Regelen

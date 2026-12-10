@@ -584,7 +584,7 @@ def validate_focused_references(
             )
         if re.search(
             r"\b(?:Kokk|Researcher|Perspektiv|Barista)\b|"
-            r"`(?:kokk|researcher|perspektiv|barista|designer|doctor-who)`",
+            r"`(?:kokk|researcher|perspektiv|barista|los|doctor-who)`",
             text,
         ):
             raise ProjectionError(

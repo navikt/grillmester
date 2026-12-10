@@ -33,7 +33,7 @@ SUPPORTED_OPENCODE_MAJOR = MINIMUM_OPENCODE_VERSION[0]
 MINIMUM_COPILOT_VERSION = (1, 0, 100)
 SUPPORTED_COPILOT_MAJOR = MINIMUM_COPILOT_VERSION[0]
 CLIENTS = ("copilot", "opencode")
-PUBLIC_AGENTS = ("grillmester", "designer", "doctor-who")
+PUBLIC_AGENTS = ("grillmester", "los", "doctor-who")
 CPLT_SUBCOMMANDS = frozenset(
     {
         "check",
@@ -77,7 +77,7 @@ PREFERENCE_FILE = "preferences.json"
 PREFERENCE_SCHEMA_VERSION = 1
 AGENT_LABELS = {
     "grillmester": "Grillmester – utvikling, fra små endringer til komplekse oppgaver",
-    "designer": "Designer – design, prototyper og brukerflyt",
+    "los": "Los – design, prototyper og brukerflyt",
     "doctor-who": "Doctor Who – discovery, produkt og arkitektur",
 }
 CLIENT_LABELS = {
@@ -480,7 +480,7 @@ def parse_invocation(
             "  grillmester local setup\n"
             "  grillmester local\n"
             "  grillmester local --full\n"
-            "  grillmester --client copilot --agent designer --print-command\n\n"
+            "  grillmester --client copilot --agent los --print-command\n\n"
             "Arguments unknown to Grillmester are forwarded to cplt. Arguments "
             "after -- go to the selected client. Without cplt the client starts "
             "directly, with no sandbox around it."

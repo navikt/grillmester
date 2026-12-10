@@ -690,7 +690,7 @@ fallback. Merge derfor en eksplisitt, bruker-eid override i
   "subagents": {
     "agents": {
       "grillmester:grillmester": { "model": "inherit" },
-      "grillmester:designer": { "model": "inherit" },
+      "grillmester:los": { "model": "inherit" },
       "grillmester:doctor-who": { "model": "inherit" },
       "grillmester:grill-inspektor": { "model": "inherit" },
       "grillmester:researcher": { "model": "inherit" },

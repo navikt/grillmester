@@ -9,7 +9,7 @@
     "plugin": "grillmester",
     "pluginManifest": "plugin/plugin.json",
     "policy": "policy/opencode-v1.json",
-    "policySha256": "8ab6f3e0b474b771afb4f28414a2587f7815b2fdc53f3563d7cf786bf0717e7d"
+    "policySha256": "584cd880b38fa1f228e836942ffa00271dcf2057da8d6e18a3273dc4aa3ec05f"
   },
   "modelSelection": "inherit-provider-or-session",
   "skillInvocation": {
@@ -76,10 +76,6 @@
       "sha256": "2112e764c5bff9772492998e8ef894845f4208681f9a3a6d29fc6ff71ec2050e",
       "mode": "0644"
     },
-    "agents/designer.md": {
-      "sha256": "135d483cd82038b80ef575b8716fbd2d48878f5d8d7fa4605107c300ce1fd27a",
-      "mode": "0644"
-    },
     "agents/doctor-who.md": {
       "sha256": "745bf7568f4e4128bdb920a731e719b0940c2740843aaf56d1c144d43f84bf53",
       "mode": "0644"
@@ -92,8 +88,12 @@
       "sha256": "f402e285c3b9beed397c47153590226b5623f6665bed7ce5c8e00a9bbed6f423",
       "mode": "0644"
     },
+    "agents/los.md": {
+      "sha256": "2b9fd3b25fe7b914b1d6be5f1d6914962f1fe8f6fbcb20eb4b352b2315e84ebf",
+      "mode": "0644"
+    },
     "agents/perspektiv.md": {
-      "sha256": "b3cf0a9aa7e3a4048130879fecd6407c11be09bcfac6d3074c2b6ce3b01d7b06",
+      "sha256": "17351225e2069886821f0fa993e13969140934a987fe0645b520d80c5a3ee923",
       "mode": "0644"
     },
     "agents/researcher.md": {
@@ -381,7 +381,7 @@
       "mode": "0644"
     },
     "skills/design-prototype/SKILL.md": {
-      "sha256": "7daeceb6b335756a80bc753e1296679c649ea98b5b02054256ecd534eacd9699",
+      "sha256": "008499e07bdaff7417588469f7bbf28bad97d035ea31d5733d634e246e0657e7",
       "mode": "0644"
     },
     "skills/design-prototype/references/aksel-figma-katalog.json": {

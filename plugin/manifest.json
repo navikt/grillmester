@@ -10,10 +10,10 @@
     "skills": 30
   },
   "agents": [
-    "designer",
     "doctor-who",
     "grill-inspektor",
     "grillmester",
+    "los",
     "perspektiv",
     "researcher"
   ],
@@ -58,10 +58,6 @@
       "sha256": "b283eb5657fc21e3546641a4629eb8e259da7288616c8a147004d67d9665bf25",
       "mode": "0644"
     },
-    "agents/designer.agent.md": {
-      "sha256": "bac9b501e23887043e14b8a7af02f5add020ac0685ef2e7eb46a0bb5b7fd1dc8",
-      "mode": "0644"
-    },
     "agents/doctor-who.agent.md": {
       "sha256": "601c934a774053d5f7152aa99984699b018d5fc88f317d0ee6b121ecdd076af1",
       "mode": "0644"
@@ -74,8 +70,12 @@
       "sha256": "837cacead0204534b395503da153e96d87797535feaa4d3a04d78955cfc696f3",
       "mode": "0644"
     },
+    "agents/los.agent.md": {
+      "sha256": "308202480ce6ad3877e8edcfe976fb3bbd460d8e34bef80f66d29d5078081292",
+      "mode": "0644"
+    },
     "agents/perspektiv.agent.md": {
-      "sha256": "da98e0a3081c58c03fd617f4d2e6c4b9aa09982fe1b89cf84dbb8ea798cdc61d",
+      "sha256": "310baa10dd5571a13c60ebf705ed9953ab95a6036adb918565e3fe89f2f91202",
       "mode": "0644"
     },
     "agents/researcher.agent.md": {
@@ -243,7 +243,7 @@
       "mode": "0644"
     },
     "skills/design-prototype/SKILL.md": {
-      "sha256": "b72e467dd24a63338f62a11d65975d1cb3d13d2dc509c333ff92b11dc86da6b5",
+      "sha256": "7b7439e66946f6c1585619373eaa1099c3389e1c418040c50069774d7dd430ea",
       "mode": "0644"
     },
     "skills/design-prototype/references/aksel-figma-katalog.json": {

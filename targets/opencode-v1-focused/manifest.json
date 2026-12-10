@@ -8,7 +8,7 @@
   },
   "source": {
     "target": "targets/opencode-v1",
-    "targetManifestSha256": "b6b15b53ca5c098110749d24296c56a78540398ef58e0ec4ed2457f9549b805e",
+    "targetManifestSha256": "5082b07f084b52fe75114b01be5ada218de86701d35d4f3ebda310c696199ec6",
     "policy": "policy/focused-context-v1.json",
     "policySha256": "a87fbecb0cfdcfbd36702acfdedcd28f3e83132ebeaee44765eeb71f1a35733c"
   },

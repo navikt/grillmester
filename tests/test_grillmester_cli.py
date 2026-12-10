@@ -183,7 +183,7 @@ class GrillmesterCliTests(unittest.TestCase):
         self,
     ) -> None:
         invocation = CLI.parse_invocation(
-            ["--client", "opencode", "--agent", "designer", "--no-cplt"], cwd=ROOT
+            ["--client", "opencode", "--agent", "los", "--no-cplt"], cwd=ROOT
         )
 
         command, environment = CLI.build_direct_command(
@@ -197,7 +197,7 @@ class GrillmesterCliTests(unittest.TestCase):
             str(ROOT / "targets/opencode-v1"), environment["OPENCODE_CONFIG_DIR"]
         )
         self.assertEqual(
-            {"default_agent": "designer"},
+            {"default_agent": "los"},
             json.loads(environment["OPENCODE_CONFIG_CONTENT"]),
         )
 
@@ -575,15 +575,15 @@ class GrillmesterCliTests(unittest.TestCase):
 
     def test_saved_defaults_are_used_when_flags_are_omitted(self) -> None:
         invocation = CLI.parse_invocation(
-            [], cwd=ROOT, defaults=CLI.Preferences("opencode", "designer")
+            [], cwd=ROOT, defaults=CLI.Preferences("opencode", "los")
         )
-        self.assertEqual(("opencode", "designer"), (invocation.client, invocation.agent))
+        self.assertEqual(("opencode", "los"), (invocation.client, invocation.agent))
 
     def test_explicit_selection_overrides_saved_defaults_for_one_launch(self) -> None:
         invocation = CLI.parse_invocation(
             ["--client", "copilot", "--agent", "grillmester"],
             cwd=ROOT,
-            defaults=CLI.Preferences("opencode", "designer"),
+            defaults=CLI.Preferences("opencode", "los"),
         )
         self.assertEqual(("copilot", "grillmester"), (invocation.client, invocation.agent))
 
@@ -595,9 +595,9 @@ class GrillmesterCliTests(unittest.TestCase):
 
     def test_role_remains_a_compatible_agent_alias(self) -> None:
         invocation = CLI.parse_invocation(
-            ["--client", "opencode", "--role", "designer"], cwd=ROOT
+            ["--client", "opencode", "--role", "los"], cwd=ROOT
         )
-        self.assertEqual("designer", invocation.agent)
+        self.assertEqual("los", invocation.agent)
 
     def test_interactive_picker_selects_and_saves_client_and_agent(self) -> None:
         saved_path = Path("/tmp/preferences.json")
@@ -612,7 +612,7 @@ class GrillmesterCliTests(unittest.TestCase):
         ) as check_client, mock.patch.object(CLI, "print", create=True):
             selected = CLI.choose_preferences(available_clients=CLI.CLIENTS)
 
-        self.assertEqual(CLI.Preferences("opencode", "designer"), selected)
+        self.assertEqual(CLI.Preferences("opencode", "los"), selected)
         save.assert_called_once_with(selected)
         check_client.assert_called_once_with("opencode", no_cplt=False)
 
@@ -712,7 +712,7 @@ class GrillmesterCliTests(unittest.TestCase):
             self.assertEqual(current, CLI.interactive_defaults())
 
     def test_change_flow_filters_a_missing_saved_client_before_saving(self) -> None:
-        current = CLI.Preferences("opencode", "designer")
+        current = CLI.Preferences("opencode", "los")
         saved_path = Path("/tmp/preferences.json")
 
         def resolve(client: str) -> str:
@@ -739,7 +739,7 @@ class GrillmesterCliTests(unittest.TestCase):
         ) as save:
             selected = CLI.interactive_defaults()
 
-        expected = CLI.Preferences("copilot", "designer")
+        expected = CLI.Preferences("copilot", "los")
         self.assertEqual(expected, selected)
         save.assert_called_once_with(expected)
 
@@ -1281,7 +1281,7 @@ class GrillmesterCliTests(unittest.TestCase):
                 {
                     "schemaVersion": 1,
                     "client": "opencode",
-                    "agent": "designer",
+                    "agent": "los",
                 },
                 json.loads(preferences.read_text(encoding="utf-8")),
             )

@@ -27,7 +27,7 @@ logisk skissedokument i samme arbeid, ikke et nytt native canvas. Selvstendige
 HTML-rom kan fortsatt åpnes alene. Den første appflyten ligger i Copilot app
 ved siden av samtalen. Ekstern nettlesertransport er utsatt og er ingen automatisk
 fallback; app og forslag skal aldri splittes mellom nettleser og native canvas.
-Designer velger underlaget fra oppgaven og tilgjengelige kapabiliteter;
+Los velger underlaget fra oppgaven og tilgjengelige kapabiliteter;
 brukeren skal ikke måtte velge transport
 eller installere et eget kommenteringsverktøy.
 Eksisterende HTML-rom beholdes uten automatisk omskriving.
@@ -264,7 +264,7 @@ skytjeneste innføres. Referanseprosjektets arkitektur kan informere designet;
 kopiering eller distribusjon av kildekode forutsetter avklart gjenbruksrett.
 Inntil da implementeres de avgrensede kontraktene selvstendig.
 
-Designer-agenten beskriver om arbeidet er en skisse, en kjørende prototype
+Los-agenten beskriver om arbeidet er en skisse, en kjørende prototype
 eller en produktendring, og hva som er kontrollert. En samlet innsending er
 fortsatt et bevisst valg; navigasjon og feltbruk starter ingen modelloppgave.
 

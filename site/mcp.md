@@ -8,7 +8,7 @@ Bruk bare servere som står i [Navs verktøykatalog](https://ki-utvikling.nav.no
 
 | Server | Koble til når | Uten den |
 | :--- | :--- | :--- |
-| Figma | Designer skal lese eller lage Figma-skisser | Designer lager et utkast, og Figma-fila står urørt |
+| Figma | Los skal lese eller lage Figma-skisser | Los lager et utkast, og Figma-fila står urørt |
 | Aksel | du vil ha oppslag i komponenter, props, tokens og ikoner | Agenten henter det samme fra [aksel.nav.no](https://aksel.nav.no). Målingene våre viser ikke bedre resultat med serveren |
 | Nais | du kjører `/security-triage`, eller agenten skal lese fra Nais | Sikkerhetstriagen sier hvilke arbeidslaster som ikke er sjekket |
 | GitHub | agenten skal lese varsler, issues og pull requests | I terminalen dekker `gh` det samme |
@@ -24,9 +24,9 @@ Servere du har koblet til, står under **Installed**. Noen servere ber deg logge
 
 ## Figma
 
-Designer leser fra Figma uten å spørre. Den oppretter eller endrer en Figma-fil bare når du har bedt om det.
+Los leser fra Figma uten å spørre. Den oppretter eller endrer en Figma-fil bare når du har bedt om det.
 
-Viser appen Figma som tilkoblet uten at Designer finner verktøyene, velger du Figma-integrasjonen i meldingen og prøver igjen.
+Viser appen Figma som tilkoblet uten at Los finner verktøyene, velger du Figma-integrasjonen i meldingen og prøver igjen.
 
 ## Nais
 

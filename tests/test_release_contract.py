@@ -139,7 +139,7 @@ def write_stable_rights_fixture(root: Path) -> dict[str, object]:
             }
         },
         "agents": {
-            "designer": {"source": "hovmester"},
+            "los": {"source": "hovmester"},
             "doctor-who": {"source": "hovmester"},
         },
         "skills": {
@@ -152,7 +152,7 @@ def write_stable_rights_fixture(root: Path) -> dict[str, object]:
     (root / "PROVENANCE.md").write_text("Reviewed provenance.\n")
     agents = root / "plugin/agents"
     agents.mkdir(parents=True, exist_ok=True)
-    (agents / "designer.agent.md").write_text("designer\n")
+    (agents / "los.agent.md").write_text("los\n")
     (agents / "doctor-who.agent.md").write_text("doctor who\n")
     skill = root / "plugin/skills/aksel-design"
     skill.mkdir(parents=True, exist_ok=True)
