@@ -10,7 +10,7 @@
   "source": {
     "plugin": "plugin",
     "payloadManifest": "plugin/manifest.json",
-    "payloadManifestSha256": "775246e5742d6654b0ee3be1fd5062024dcae2d2891487c6370f0072110527a0",
+    "payloadManifestSha256": "fb72d118a8673d59d2ff6f31e415c31567af1c57647646fd45f0b51573fd50f2",
     "policy": "policy/focused-context-v1.json",
     "policySha256": "a87fbecb0cfdcfbd36702acfdedcd28f3e83132ebeaee44765eeb71f1a35733c"
   },
@@ -57,7 +57,7 @@
       "mode": "0644"
     },
     "plugin.json": {
-      "sha256": "e7df20d1a85bb1e93fca51e3c2a6f4801dbe12aca984570e5a6fb8bfe371091d",
+      "sha256": "1745bcdc73bcc77fd5780eccc3e3574ba0fcf6d1c6b1eec171003d2ac8211306",
       "mode": "0644"
     },
     "skills/diagnosing-bugs/SKILL.md": {
