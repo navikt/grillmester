@@ -120,7 +120,11 @@ Inspect the active schema for the application or job. Page through
 CRITICAL and HIGH reconciliation across a team, `Team.vulnerabilityFindings`
 with the `environments` filter and `severities: [CRITICAL, HIGH]` selects the
 matching findings of every workload at once, and its `summary` gives
-server-side counts. Match the workload, image digest, advisory ID or alias
+server-side counts. Use that severity filter for the reconciliation rows
+only. Rank and count actions from the unfiltered overviews and package
+totals, and check known-exploited findings at every severity with
+`onlyKnownExploited: true` and no severity filter, since KEV listing does not
+depend on severity. Match the workload, image digest, advisory ID or alias
 and installed package URL. Select the fixed version, `knownExploited`,
 `epss { score date }` and `suppression { state }` for that workload. Leave
 out advisory descriptions, suppression reasons, actor details and other free
