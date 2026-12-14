@@ -121,8 +121,11 @@ CRITICAL and HIGH reconciliation across a team, `Team.vulnerabilityFindings`
 with the `environments` filter and `severities: [CRITICAL, HIGH]` selects the
 matching findings of every workload at once, and its `summary` gives
 server-side counts. Use that severity filter for the reconciliation rows
-only. Rank and count actions from the unfiltered overviews and package
-totals, and check known-exploited findings at every severity with
+only. Use the unfiltered overviews and package totals for coverage and to
+count what each action removes. They cannot show which advisory matches an
+installed version or whether a fix exists, so read findings narrowly at any
+severity where they could change the ranking, such as a package shared by
+several workloads. Check known-exploited findings at every severity with
 `onlyKnownExploited: true` and no severity filter, since KEV listing does not
 depend on severity. Match the workload, image digest, advisory ID or alias
 and installed package URL. Select the fixed version, `knownExploited`,

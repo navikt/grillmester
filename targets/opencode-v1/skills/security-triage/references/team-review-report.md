@@ -65,7 +65,8 @@ Within the sources in scope, give each CRITICAL or HIGH finding for a
 production workload a row: findings in its deployed images, and Dependabot
 and code scanning alerts in the repositories that build it, including
 development, test and mock code. Use one row per finding and deployed
-digest. List only workloads where that image finding is within the selected
+digest, except for the GitHub-only row that an explicit `EXCLUDE` can require,
+as described below. List only workloads where that image finding is within the selected
 assessment scope; keep other workloads in coverage. Match an image finding
 and a GitHub alert by advisory or alias, affected component, version and
 digest. When both observations are in scope, use one row and cite both
