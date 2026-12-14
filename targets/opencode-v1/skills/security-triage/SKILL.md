@@ -45,7 +45,8 @@ For a whole team, reconcile [repository ownership](references/github-evidence.md
 with [deployed workloads](references/nav-evidence.md). Include maintained
 libraries and shared workflows with no deployment, and jobs or apps whose
 source is unknown. Track who maintains the source and who runs the workload
-separately. Leave access-only candidates out of team totals. Keep confirmed
+separately. Count GitHub alerts in team totals only from repositories the
+team maintains, and leave access-only candidates out. Keep confirmed
 but deferred assets visible. State the known coverage and where to resume
 if an inventory ends early.
 

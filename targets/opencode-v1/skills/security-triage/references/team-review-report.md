@@ -62,27 +62,34 @@ row for each affected asset.
 ## CRITICAL and HIGH reconciliation
 
 Within the sources in scope, give each CRITICAL or HIGH finding for a
-production workload a row: findings in its deployed images, and Dependabot
-and code scanning alerts in the repositories that build it, including
-development, test and mock code. Use one row per finding and deployed
-digest, except for the GitHub-only row that an explicit `EXCLUDE` can require,
-as described below. List only workloads where that image finding is within the selected
-assessment scope; keep other workloads in coverage. Match an image finding
-and a GitHub alert by advisory or alias, affected component, version and
-digest. When both observations are in scope, use one row and cite both
-sources. Give the finding, source, repository, workload, digest, severity,
-bucket, evidence, and the action or reason for omission.
+production workload a row: findings in its deployed images, and Dependabot and
+code scanning alerts in repositories the team maintains that build it,
+including development, test and mock code. Use one row per finding and
+deployed digest, except for the GitHub-only row that an explicit `EXCLUDE` can
+require, as described below. List only workloads where that image finding is
+within the selected assessment scope; keep other workloads in coverage. Match
+an image finding and a GitHub alert by advisory or alias, affected component,
+version and digest. When both observations are in scope, use one row and cite
+both sources. Give the finding, source, repository, workload, digest,
+severity, bucket, evidence, and the action or reason for omission.
+
+When another team maintains a repository that builds the workload, keep the
+workload's image findings in the rows. Cite a matching alert from that
+repository as external evidence on its row, leave it out of the GitHub alert
+count and propose its maintainer as the owner of the fix. List an external
+alert without a matching image finding below the table, marked as external.
 
 Record the effective suppression scope in coverage, including default
 `INCLUDE` or unknown scope. By default, list both assessed and unassessed
 workloads on the image-finding row. If the user explicitly requests `EXCLUDE`,
-use it for counts and details. On a shared digest, leave out only the
-assessed workload observations; count the image finding if at least one
-observation remains in scope. Do not drop a matching GitHub alert. If its
-matching image observation is excluded for that workload, give the alert its
-own GitHub-source row and count it as a GitHub alert. Record each included
-workload's assessment separately from evidence for an action or omission.
-An assessment does not verify a fix.
+use it for counts and details. On a shared digest, leave out only the assessed
+workload observations; count the image finding if at least one observation
+remains in scope. Do not drop a matching GitHub alert. If its matching image
+observation is excluded for that workload, give an alert from the team's
+repositories its own GitHub-source row and count it as a GitHub alert. List an
+external alert below the table instead. Record each included workload's
+assessment separately from evidence for an action or omission. An assessment
+does not verify a fix.
 
 Put each row in one bucket:
 
@@ -105,18 +112,19 @@ Put each row in one bucket:
   package list.
 
 Below the table, give the number of rows and the number in each bucket. The
-buckets add up to the rows. Count the GitHub alerts and image findings
-behind the rows separately, each once, even when it spans several rows.
-Below that, list each known CRITICAL or HIGH alert in scope that lacks a row
-for a workload, because its repository builds no production workload or
-that workload's digest is unknown. Give the alert, the workload if any, the
-bucket (unknown, or not applicable without a production workload), and an
-action or a reason for omission. Keep these out of the row counts, and refer
-to an alert that already has rows by its ID without counting it again.
-Report sources you could not read as gaps, not as rows. Each row names the
-action whose closure check covers it, or a reason for omission with its
-evidence and the fact that would reopen it. A finding outside production can
-still need an action, such as a build tool with publishing rights.
+buckets add up to the rows. Count the GitHub alerts and image findings behind
+the rows separately, each once, even when it spans several rows. Below that,
+list each known CRITICAL or HIGH alert in scope that lacks a row for a
+workload, because its repository builds no production workload, that
+workload's digest is unknown or the alert is external without a row. Give the
+alert, the workload if any, the bucket (unknown, or not applicable without a
+production workload), and an action or a reason for omission. Keep these out
+of the row counts, and refer to an alert that already has rows by its ID
+without counting it again. Report sources you could not read as gaps, not as
+rows. Each row names the action whose closure check covers it, or a reason for
+omission with its evidence and the fact that would reopen it. A finding
+outside production can still need an action, such as a build tool with
+publishing rights.
 
 ## Coverage and follow-up
 

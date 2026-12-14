@@ -141,17 +141,18 @@ advisory/package-version pairs and keep the dependency paths needed to choose
 a fix. Count each image scan once across replicas.
 
 For a shared base or library, check each consumer's build input and rollout.
-Before closing a finding, confirm that the workload runs the expected digest
-with `SCANNED`, a successful scan of that digest after the rollout and no
-current scan error. `get_workload_vulnerability_status` checks the digest, the
-successful scan and the error, and its `verified: true` does not mean zero
-findings. Without that tool, read the same from `vulnerabilityCoverage`. On
-either path, compare the scan time with the rollout yourself. Under `SCANNED`
-with an error, treat the findings as last known and leave closure open. Then
-check the advisory in the findings for that digest and scan, with suppressed
-findings included, regardless of severity. An empty result counts only for
-that digest and scan. Confirm afterwards that the digest and scan are
-unchanged, and leave closure open if either changed. A pending scan, stale
+Close an image finding only when the same scan state holds both before and
+after you read its advisory: the workload runs the expected digest, coverage
+is `SCANNED` with no current scan error, and the latest successful scan of
+that digest came after the rollout. `get_workload_vulnerability_status` checks
+the digest, the successful scan and the error, and its `verified: true` does
+not mean zero findings. Without that tool, read the state from
+`vulnerabilityCoverage`. On either path, compare the scan time with the
+rollout yourself. Between the two reads, check the advisory in the findings
+for that digest, with suppressed findings included, regardless of severity. An
+empty result counts only for that digest and scan. If either read shows
+another digest, another scan time, another status or a current error, treat
+the findings as last known and leave closure open. A pending scan, stale
 digest or missing SBOM leaves the corresponding claim open. A library or
 workflow without a workload needs consumer evidence.
 
