@@ -55,7 +55,7 @@
       "mode": "0644"
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "b283eb5657fc21e3546641a4629eb8e259da7288616c8a147004d67d9665bf25",
+      "sha256": "0c463d5a56ee6a1b02cb00d766f0180f9378433e2693c03495885d8e431ecf7b",
       "mode": "0644"
     },
     "agents/doctor-who.agent.md": {
@@ -499,23 +499,27 @@
       "mode": "0644"
     },
     "skills/security-triage/SKILL.md": {
-      "sha256": "ce5f33711bf7ea1775eaa550e61bf38e831e0a9edfa4e98ec01b8d363f37dd5e",
+      "sha256": "9f47f710a403b5bc76e764a512ac687b36796d9d713e3ed5afb4ff120f358ae9",
+      "mode": "0644"
+    },
+    "skills/security-triage/references/example-report.md": {
+      "sha256": "e96f2c2d1346645d166577a14e00de0544e30507e39a787afa2c19b3e1e07c09",
       "mode": "0644"
     },
     "skills/security-triage/references/github-evidence.md": {
-      "sha256": "2210bc4c12feb79758b61ce31556ac832397608e590e84244b76142cc384650f",
+      "sha256": "1bd08090e5685f5c0146e22d4ba77b4026195900711e490a1306fa80d72cc9d4",
       "mode": "0644"
     },
     "skills/security-triage/references/manual-checks.md": {
-      "sha256": "597a8e45c78ad886000fb1e9464e6517da22826f028b0249ea79af99cd7f7c56",
+      "sha256": "3184340ad0bfccea7b6bd9c1bc0d8053bab198ed9b7234b1f9f8aa1a1a66c24e",
       "mode": "0644"
     },
     "skills/security-triage/references/nav-evidence.md": {
-      "sha256": "458e1439ca2a998711c8c4d82c1e99b963ad55a7f1446dfd364713f0cf512549",
+      "sha256": "5bf9d42679fc6b7ecd4773eb7e55cf70b93f68c99d6550928a381163d2e4ea46",
       "mode": "0644"
     },
     "skills/security-triage/references/team-review-report.md": {
-      "sha256": "f14275570b0625f5e8a42c5bd65f2fe4288e3ae0eaeb76698f172f416f420904",
+      "sha256": "bc35a485ef0387bef3c2331f8ef10e5b4fad069d4f526e3805469b8ef8a626d0",
       "mode": "0644"
     },
     "skills/tdd/SKILL.md": {

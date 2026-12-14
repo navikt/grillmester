@@ -63,7 +63,7 @@ Hele listen står i [Agenter og skills](https://github.com/navikt/grillmester/bl
 
 ## Sikkerhetstriage
 
-`/security-triage` gir en rangert liste over sikkerhetstiltak, med berørte repoer, ansvar og ferdigkriterier. Triagen bare leser. Den trenger lesetilgang to steder:
+`/security-triage` gir en rangert liste over sikkerhetstiltak, med berørte repoer, ansvar og ferdigkriterier. Rapporten gjør rede for hvert CRITICAL- og HIGH-funn i produksjon. Triagen bare leser. Den trenger lesetilgang to steder:
 
 | Kilde | Dette leser den | I appen | I terminalen |
 | :--- | :--- | :--- | :--- |

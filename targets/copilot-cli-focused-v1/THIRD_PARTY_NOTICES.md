@@ -81,6 +81,10 @@ The Aksel MCP lookup route, the order of trust for Figma design context and the
 table of version 8 codemods in the `aksel` skill were adapted from
 `skills/aksel-builder` at revision `381a544c6ddc5a144ad55f11be84a13e060c81b4`.
 
+The triage rules, Nais reads, report template and worked example in
+`security-triage` were adapted from `skills/security-triage` at revision
+`c9b3a2ceeec1055a4273c1d6b56306d6340570e4`.
+
 MIT License
 
 Copyright (c) 2025 Nav

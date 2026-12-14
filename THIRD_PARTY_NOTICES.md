@@ -148,6 +148,10 @@ The guidance on Texas failures, the `skip_cache` retry, per-app `client_id` chec
 and both `acr` forms was adapted from `tokenx-auth` at revision
 `2145f233dd35a62b5674d5f526bcf9417e741f03`.
 
+The triage rules, Nais reads, report template and worked example in
+`security-triage` were adapted from `skills/security-triage` at revision
+`c9b3a2ceeec1055a4273c1d6b56306d6340570e4`.
+
 MIT License
 
 Copyright (c) 2025 Nav

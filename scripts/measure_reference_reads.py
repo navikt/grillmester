@@ -400,6 +400,12 @@ CASES = (
         "diskusjonsgrunnlag på neste teammøte og fylle inn beslutninger i.",
     ),
     Case(
+        "security-triage",
+        "references/example-report.md",
+        "Før vi kjører triagen: vis hvordan en ferdig teamrapport ser ut, med "
+        "beslutningstabell og avstemming av HIGH-funn i produksjon.",
+    ),
+    Case(
         "tdd",
         "mocking.md",
         "VedtakService skal kalle et eksternt API. Skriv testen først. Hva skal"

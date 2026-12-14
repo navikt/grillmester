@@ -10,7 +10,7 @@
   "source": {
     "plugin": "plugin",
     "payloadManifest": "plugin/manifest.json",
-    "payloadManifestSha256": "fb72d118a8673d59d2ff6f31e415c31567af1c57647646fd45f0b51573fd50f2",
+    "payloadManifestSha256": "415f12247bcb5e91d180d9be40756fae311c16d6a1ce1ee0f0a62848c1f88d47",
     "policy": "policy/focused-context-v1.json",
     "policySha256": "a87fbecb0cfdcfbd36702acfdedcd28f3e83132ebeaee44765eeb71f1a35733c"
   },
@@ -45,7 +45,7 @@
       "mode": "0644"
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "b283eb5657fc21e3546641a4629eb8e259da7288616c8a147004d67d9665bf25",
+      "sha256": "0c463d5a56ee6a1b02cb00d766f0180f9378433e2693c03495885d8e431ecf7b",
       "mode": "0644"
     },
     "agents/grill-inspektor.agent.md": {
