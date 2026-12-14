@@ -10,7 +10,7 @@
   "source": {
     "plugin": "plugin",
     "payloadManifest": "plugin/manifest.json",
-    "payloadManifestSha256": "d1d5c9438dffa8ae7e6d5ac4fddd7ba22105eca16b847a1997ca39f6dde84b37",
+    "payloadManifestSha256": "7f4dc41aeb1e7b2104faef3fe7fade45855b5261c787e70ad043eb6b55ade920",
     "policy": "policy/focused-context-v1.json",
     "policySha256": "a87fbecb0cfdcfbd36702acfdedcd28f3e83132ebeaee44765eeb71f1a35733c"
   },

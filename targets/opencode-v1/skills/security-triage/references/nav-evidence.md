@@ -118,31 +118,32 @@ unavailable, record the coverage gap.
 Inspect the active schema for the application or job. Page through
 `vulnerabilityFindings` with the same filter on every page. These reads follow
 current deployments, so record each workload's deployed digest and latest
-deployment time before paging, and compare both afterwards and with the
-digests in the pages. If any of them changed or cannot be read, read the
-affected workload again or mark the reconciliation partial. For the CRITICAL
-and HIGH reconciliation across a team, `Team.vulnerabilityFindings` with the
-`environments` filter and `severities: [CRITICAL, HIGH]` selects the matching
-findings of every workload at once, and its `summary` gives server-side
-counts. Use that severity filter for the reconciliation rows only. Use the
-overviews and package totals without a severity filter, and with the selected
-suppression scope, for coverage. They cannot show which advisory matches an
-installed version or whether a fix exists, so read findings narrowly at any
-severity where they could change the ranking, such as a package shared by
-several workloads. Count what an action removes only from findings whose
-advisory places the target version outside every affected range, or from a
-package removal shown to eliminate them. A fixed version on another release
-line does not show that the target version is fixed. Check known-exploited
-findings at every severity with `onlyKnownExploited: true` and no severity
-filter, since KEV listing does not depend on severity. Match the workload,
-image digest, advisory ID or alias and installed package URL. Select the fixed
-version, `knownExploited`, `epss { score date }` and `suppression { state }`
-for that workload. Leave out advisory descriptions, suppression reasons, actor
-details and other free text. On an error or partial data, do not repeat the
-error text or read a missing answer as zero. Mark the affected lookup as could
-not be confirmed and keep the known coverage. For one digest, count distinct
-advisory/package-version pairs and keep the dependency paths needed to choose
-a fix. Count each image scan once across replicas.
+deployment time before paging and compare both afterwards. Check that every
+digest in the pages is the one recorded for its workload. If anything changed
+or cannot be read, read the affected workload again or mark the reconciliation
+partial. For the CRITICAL and HIGH reconciliation across a team,
+`Team.vulnerabilityFindings` with the `environments` filter and `severities:
+[CRITICAL, HIGH]` selects the matching findings of every workload at once, and
+its `summary` gives server-side counts. Use that severity filter for the
+reconciliation rows only. Use the overviews and package totals without a
+severity filter, and with the selected suppression scope, for coverage. They
+cannot show which advisory matches an installed version or whether a fix
+exists, so read findings narrowly at any severity where they could change the
+ranking, such as a package shared by several workloads. Count what an action
+removes only from findings whose advisory places the target version outside
+every affected range, or from a package removal shown to eliminate them. A
+fixed version on another release line does not show that the target version is
+fixed. Check known-exploited findings at every severity with
+`onlyKnownExploited: true` and no severity filter, since KEV listing does not
+depend on severity. Match the workload, image digest, advisory ID or alias and
+installed package URL. Select the fixed version, `knownExploited`, `epss {
+score date }` and `suppression { state }` for that workload. Leave out
+advisory descriptions, suppression reasons, actor details and other free text.
+On an error or partial data, do not repeat the error text or read a missing
+answer as zero. Mark the affected lookup as could not be confirmed and keep
+the known coverage. For one digest, count distinct advisory/package-version
+pairs and keep the dependency paths needed to choose a fix. Count each image
+scan once across replicas.
 
 For a shared base or library, check each consumer's build input and rollout.
 Close an image finding only when the same scan state holds both before and
