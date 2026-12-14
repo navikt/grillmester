@@ -18,8 +18,8 @@ with a safe reference and the team's incident contact or procedure.
 
 ## Read first
 
-Read the applicable references before interpreting their data, including
-supplied extracts. Name the references used in the report.
+Read the applicable references before you collect or interpret evidence,
+including supplied extracts. Name the references used in the report.
 
 | When the assessment involves | Read |
 |---|---|
