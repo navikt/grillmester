@@ -117,8 +117,9 @@ unavailable, record the coverage gap.
 
 Inspect the active schema for the application or job. Page through
 `vulnerabilityFindings` with the same filter on every page. These reads follow
-current deployments, so compare the digests in the pages with the deployed
-digests read before and after paging. If a rollout changed them, read the
+current deployments, so record each workload's deployed digest and latest
+deployment time before paging, and compare both afterwards and with the
+digests in the pages. If any of them changed or cannot be read, read the
 affected workload again or mark the reconciliation partial. For the CRITICAL
 and HIGH reconciliation across a team, `Team.vulnerabilityFindings` with the
 `environments` filter and `severities: [CRITICAL, HIGH]` selects the matching
