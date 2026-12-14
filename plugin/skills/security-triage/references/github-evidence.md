@@ -1,84 +1,125 @@
 # GitHub evidence
 
-Use the tools advertised by the active GitHub connection. Repository search
-and pull request access alone do not establish access to security alerts.
-When an authorized CLI is the selected source, `gh api` can read the same
-repository endpoints. Read every page in scope or label the result partial.
+## Contents
 
-## Which repositories does the team maintain?
+- [Establish which repositories the team maintains](#establish-which-repositories-the-team-maintains)
+- [Check each queue separately](#check-each-queue-separately)
+- [Check build hygiene and delivery controls](#check-build-hygiene-and-delivery-controls)
+- [Check an advisory that could change the order](#check-an-advisory-that-could-change-the-order)
 
-Use a team-provided scope or maintainer confirmation, dated to this review.
-Record ownership separately from an instruction to defer work, future
-retirement or a request to omit a repo from team documentation.
-If the organization uses a
-[GitHub custom property](https://docs.github.com/en/rest/orgs/custom-properties)
-for the responsible team, check the schema and query its values across the
-requested scope. Verify that missing or default values have a documented
-meaning. An enforced, current register that covers the requested repository
-types can settle a source-only question directly.
+## Establish which repositories the team maintains
 
-In the absence of a complete register, start from the team's paginated
-access list at `GET /orgs/{org}/teams/{slug}/repos`. Reconcile it with
-deployment evidence where applicable and any existing team catalog.
-Search organization CODEOWNERS files for the exact team handle to find
-candidates beyond that list. Read the effective file on the default branch.
-Reconcile by repository ID or canonical name. Resolve discrepancies using
-a current maintainer statement, catalog entry or repo-wide ownership rule.
-If they disagree, check the latest decision about source maintenance.
-Leave ownership open if it only settles who runs the workload.
-Check [CODEOWNERS errors](https://docs.github.com/en/rest/repos/repos#list-codeowners-errors)
-when a rule conflicts with permissions.
-Admin access and topics are leads. A path rule only covers that path.
-A README example can name a consumer. For an archive, check whether a
-later transfer or retirement decision supersedes an old owner declaration.
+For a named selection, use the repositories the user requested. For a whole
+team, start with a dated team inventory or the organization's maintained
+ownership register. If the register uses a GitHub custom property, check its
+definition, coverage and defaults before treating a missing value as evidence.
+[GitHub custom properties](https://docs.github.com/en/rest/orgs/custom-properties)
 
-Record the evidence for maintained, shared, externally maintained and
-unresolved repositories. List access-only and other unconfirmed candidates
-for the team to clarify, and leave their alerts out of the ranking and
-totals. Surface an independently verified urgent exposure even while its
-maintainer is being resolved. Count source alerts only for the stated
-ownership scope. Note archived repositories in one line of the coverage
-reconciliation unless the user asks for them. Preserve search, permission
-and pagination gaps. When using a team
-catalog, show which entries agree, which depend on the catalog alone,
-and which supported additions or conflicts the team could use to update it.
+Where the register is incomplete, page through the GitHub team's repository
+list. The list also contains repositories the team can only access, so it
+gives candidates, not ownership. Count a repository's alerts in the team's
+ranking and totals only when CODEOWNERS, the register or the team itself
+confirms that the team maintains it. A Nais deployment of one of the team's
+workloads shows which repository the workload comes from, not who maintains
+it. Keep that workload's exposure in the team's view, record the maintainer
+separately and propose the owner of a fix from that. Search the organization's
+CODEOWNERS files for the exact team handle to find candidates beyond that
+list, and read each effective file on its default branch. Record any limits on
+the search. Check [CODEOWNERS
+errors](https://docs.github.com/en/rest/repos/repos#list-codeowners-errors)
+when a rule conflicts with permissions. Reconcile the results with Nais
+deployments and deploy grants and the team's own catalog. Include shared
+libraries and reusable workflows. A path-specific rule names an owner for that
+path. Admin access, a topic, a deploy grant or a dependency in a README can
+suggest a candidate. Confirm maintenance with the team or an authoritative
+record before including its alerts in the totals. Record shared ownership,
+deferred work and unresolved candidates separately. A dated transfer or
+retirement decision can supersede an older declaration. List archived
+repositories outside the totals unless the user included them. Surface an
+independently verified urgent exposure even while its maintainer is being
+resolved.
+[Team repositories](https://docs.github.com/en/rest/teams/teams#list-team-repositories)
+· [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
 
-## Security evidence
+## Check each queue separately
 
-Check status, filters, default branch and last successful analysis. On a
-403, check the error message and rate-limit headers. Report a confirmed
-permission failure as “access denied”. A [rate limit](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit)
-leaves coverage incomplete until collection resumes. Keep the last completed
-page and respect the retry window. An ambiguous 403 or 404 leaves the cause
-unknown. Call scanning disabled only when
-the effective settings confirm it. Access denied alone is no evidence of a
-live credential. Use the affected asset and known exposures to set urgency.
+Check the session's read tools. A Copilot CLI launch can limit the built-in
+GitHub server to repository, code and PR tools, as nav-pilot's standard
+setup does. Team repository lists and security alert queues then need other
+readers. Use an authenticated read through `gh api` where the session
+already permits it, or a dated, masked extract from someone with access.
+Request only fields needed for the decision. Keep source snippets, secret
+values and personal data out of alert output. Record the source, retrieval
+date, repository, filters and coverage.
+[GitHub tools in the nav-pilot launcher](https://github.com/navikt/copilot/blob/main/cli/nav-pilot/internal/provider/copilot_launch.go)
 
-| Evidence | What to establish |
+For current Dependabot, code scanning and secret scanning queues, use
+`state=open` on every list page. For an extract, check its filter or select
+open rows by state before counting. If neither is known, report the count as
+unknown. Use historical states separately when following up earlier decisions.
+
+| Source | Evidence to keep |
 |---|---|
-| Dependabot alerts (`dependabot/alerts`) | Match advisory ID, ecosystem, manifest, dependency path, installed version, affected range and fix if available. Check that the dependency graph includes resolved versions. Separate a security alert from a version-update PR. An alert can have no PR. |
-| Open Dependabot PRs | Count open PRs authored by the Dependabot app in each scoped repo. List their numbers and updates, including grouped updates. Link a PR to an alert only when its changes cover the affected manifest, package and fixed version. Check outstanding tests or rollout before marking an alert resolved. |
-| Code scanning (`code-scanning/alerts`) | Record the rule, tool, revision, affected location and most recent applicable analysis. Check effective default or advanced setup and language coverage. SARIF may contain image scanner findings already visible elsewhere. |
-| Secret scanning (`secret-scanning/alerts`) | Require server-side masking such as `hide_secret=true` on the first and every subsequent list or detail read. If the tool cannot exclude values before retrieval, use a prefiltered extract or leave the source unread. Retain the alert ID, type, state and the minimum evidence needed for incident handling. |
+| Dependabot alerts | Advisory ID or alias, ecosystem, package, manifest, affected range and available fix. Record `dependency.scope` (`runtime`, `development` or missing) and `dependency.relationship`. Treat a missing scope as possibly runtime. A `development` scope counts as development unless a package list puts the affected version in the image. Look up the resolved version and dependency path in the lockfile, dependency graph or build records. Separate application, build and test uses. |
+| Open Dependabot PRs | Count open PRs by the Dependabot app once per repository. Keep PR numbers, creation dates and proposed updates. A grouped PR can address several alerts. Match the package, manifest and fixed version before linking them. Routine updates also appear here. |
+| Code scanning | Record the rule, tool, affected path and revision. Rank by `rule.security_severity_level` (`critical`, `high`, `medium`, `low`). `rule.severity` (`error`, `warning`, `note`) describes the rule, not the security risk, so do not use it to select or rank alerts. List every open `critical` and `high` alert, including those in test, mock and fixture paths. In a list request, `severity=critical` and `severity=high` filter on security severity. Check the last successful applicable analysis, configuration and language coverage. An uploaded image scan can repeat a Nais finding. |
+| Secret scanning | Read only masked metadata. The GitHub REST endpoints support `hide_secret=true`. Require masking before retrieval on every list, pagination and detail request. If the reader cannot guarantee this, leave the queue unread or use an already masked extract. Before the result reaches the model, select only alert ID, type, state and GitHub’s `validity` (`active`, `inactive` or `unknown`). Treat missing validity as `unknown`. |
 
-For a possibly live credential, identify the owner who can assess exposure
-and revoke or rotate it under the incident procedure. An alert ID, type or
-validity alone cannot locate the value in Git history. Any history cleanup needs separate
-evidence, a decision by the repository owner and its own scope.
+Use successful, current, fully paginated reads for exact counts. If retrieval
+stops, say which repositories or pages were covered, give the known lower
+bound and record where to resume. Respect rate-limit retry windows. On a
+403 or 404, report the cause only if the response establishes it. Visibility
+of a repository and visibility of each alert queue can differ.
 
-Check controls where they affect a decision. For an empty dependency graph,
-inspect the repository's dependency submission and last successful run.
-For a shared delivery workflow, check the actual caller revision, job token
-permissions and required checks. For an Actions lockfile, check which actions
-it covers and whether the lock matches the workflow. External reusable
-workflow calls and container images need their own immutable references.
+An empty queue needs a coverage check. Inspect effective scanning settings,
+including inherited settings, the latest relevant analysis and resolved
+dependency data where applicable. An absent workflow file alone cannot
+establish that a scanner is disabled. A merged update PR still needs
+verification against the affected build or deployment.
 
-Use observed repository or organization settings as evidence of inherited
-controls. A missing workflow file by itself does not prove that code
-scanning, secret scanning or a branch ruleset is absent.
+Escalate an active credential immediately with its alert ID and the team's
+incident route. For unknown validity, ask the owner to assess the exposure.
+Use GitHub's recorded validity throughout. Never test a credential. An alert
+ID, type or validity alone cannot locate the value in Git history. Any
+history cleanup needs separate evidence, a decision by the repository owner
+and its own scope.
 
-Current sources: [Dependabot alerts](https://docs.github.com/en/rest/dependabot/alerts),
-[team repositories](https://docs.github.com/en/rest/teams/teams#list-team-repositories),
-[code scanning](https://docs.github.com/en/rest/code-scanning/code-scanning),
-[secret scanning](https://docs.github.com/en/rest/secret-scanning/secret-scanning)
-and [GitHub MCP toolsets](https://github.com/github/github-mcp-server).
+[Dependabot alerts](https://docs.github.com/en/rest/dependabot/alerts)
+· [Code scanning](https://docs.github.com/en/rest/code-scanning/code-scanning)
+· [Secret scanning](https://docs.github.com/en/rest/secret-scanning/secret-scanning)
+· [Rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+
+## Check build hygiene and delivery controls
+
+For each repository that builds a production workload, check its build
+hygiene: how often its production images are rebuilt and when they were
+last rolled out, whether Dependabot security updates are enabled, and the
+age of the oldest open Dependabot PR. A scheduled workflow trigger shows
+the planned rebuild cadence, and successful build records show the observed
+one. Report them separately. A Nais deployment records the rollout time.
+Reading the security update setting
+(`GET /repos/{owner}/{repo}/automated-security-fixes`) needs admin read
+access. Report each fact for each such repository, and write unknown for
+one you could not read. Propose an action when stale images, disabled
+updates or an old PR queue explain findings or gaps.
+
+Check delivery controls where they affect a decision. For an empty
+dependency graph, inspect the repository's dependency submission and its
+last successful run. For a shared delivery workflow, check the actual
+caller revision, job token permissions and required checks. For an Actions
+lockfile, check which actions it covers and whether the lock matches the
+workflow. External reusable workflow calls and container images need their
+own immutable references.
+
+## Check an advisory that could change the order
+
+If the affected range, fixed version or exploitation signal is disputed,
+use a connected, approved advisory reader or the maintainer's published
+advisory. For a public lookup, send only the public advisory ID or alias.
+Keep repository names, internal package paths and image digests inside
+the review. Record the source and date, check for a withdrawn or updated
+advisory, and match its ecosystem and affected range to the installed version.
+KEV and EPSS can inform urgency. Neither establishes local reachability.
+[GitHub advisories](https://docs.github.com/en/rest/security-advisories/global-advisories)
+· [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+· [FIRST EPSS](https://www.first.org/epss/)

@@ -1,21 +1,34 @@
-# Choose a manual check
+# Check a control independently of the scanners
 
-Start with what people rely on this system to protect. Pick the question
-most likely to change the team's next decision. Use existing evidence
-first and follow a real path through it. Use service-specific knowledge,
-the applicable security playbook or [OWASP ASVS](https://asvs.owasp.org/)
-to select a control and frame a question that evidence could settle.
-A sample supports a claim about that path, revision and environment.
+Choose a control that matters for what the service does, and pick the
+question most likely to change the team's next decision. The applicable
+security playbook or [OWASP ASVS](https://asvs.owasp.org/) can help frame a
+question that evidence could settle. Follow one real path in the authorized
+code, configuration, tests or delivery records. Record the asset, revision
+and environment the evidence covers. A narrow request about an alert queue
+can stop at that queue.
 
-| What could matter here? | Where to look | Evidence worth reporting |
-|---|---|---|
-| Can someone read or change another person's record? | Follow a protected operation from its handler to the authorization decision. Read the closest access tests. | Look for otherwise equivalent cases where the intended caller succeeds and an out-of-scope caller is denied. Identify the revision and whether it reached the relevant environment. |
-| What leaves the intended audience? | Trace a sensitive field through an error, ordinary log, telemetry event or notification preview. Read the formatter, template or a synthetic test. For retained data, check the deletion path. | Record which fields can reach which audience and what the test covers. Check whether a necessary audit event exists without disclosing the protected content. Avoid retrieving real messages or production log entries. |
-| Can a build, integration or obsolete service still exercise privileges it no longer needs? | Inspect the effective caller and callee, job permissions, deployment manifest, allowed identities and consumers. Compare the inventory with observed deployments. | Identify which identity can publish, deploy or call the service and where that is enforced. Verify active consumers before proposing retirement. |
-| Could a team detect an incident and recover what users need? | Read the incident route and the latest relevant exercise, alert-delivery check or restore record. | A dated result identifies who was reached or what data was restored and verified. A backup schedule establishes configuration only. Use a safe summary where the record is restricted. |
+| Question | Evidence to inspect |
+|---|---|
+| Can a caller read or change another person's record? | Trace one protected operation to its resource-level authorization decision. Look for existing tests showing both permitted access and denial to a different owner. |
+| Where can a sensitive field end up? | Follow the field through validation, formatting and configured log or telemetry destinations. Use source, configuration or a synthetic test. Record where the field can flow. Actual disclosure requires separate evidence. |
+| Who can publish, deploy or call this service? | Read the effective caller and callee rules, job permissions, secret binding names and deployment configuration. Verify the consumers of a shared workflow or a service proposed for retirement. |
+| Could the team detect a problem and recover? | Use a dated, masked summary of an alert-delivery check, incident exercise or restore test. Record which outcome was verified. A configured backup schedule establishes only that backups were planned. |
 
-For each selected control, cite the artifact and state what remains unknown.
-Give the owner the smallest next check that would settle the question.
-If a prior risk decision covers the exact use, record its scope, decision
-owner and reconsideration trigger. Bring a changed assumption back to that
-owner. If source or tests are unavailable, name the missing artifact.
+Use existing evidence. Keep live probes, production log searches and
+credential checks outside triage. If an artifact is unavailable, name the
+smallest safe observation the owner can supply. Report controls that held,
+unresolved questions and the limits of the sample. For a service that
+handles personal data, check access control and logging of personal data
+as two separate items. For each, record the evidence and the result: held,
+does not hold or unchecked. An item that is unchecked or does not hold
+becomes an action with the smallest concrete check that can settle it, such
+as a named test, a configuration value or a test that writes a synthetic
+record and inspects the log output. Report a weakness only with evidence
+that the control fails. If a prior risk decision covers the exact use,
+record its scope, decision owner and reconsideration trigger, and bring a
+changed assumption back to that owner. For a deeper investigation of one
+claim, send one narrow question to `security-review` on the same scope and
+revision.
+
+[Nav Golden Path](https://sikkerhet.nav.no/docs/goldenpath/) · [OWASP ASVS](https://asvs.owasp.org/)

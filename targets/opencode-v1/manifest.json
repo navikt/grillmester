@@ -633,23 +633,27 @@
       "mode": "0644"
     },
     "skills/security-triage/SKILL.md": {
-      "sha256": "780ef8da882fd5cdeb6fd00c95a20ed09d97d4eabf0cedb828294e3f16384ffd",
+      "sha256": "15a6036f00dc538d684e438e897cea782c75b14b4a624c04587b80b559844239",
+      "mode": "0644"
+    },
+    "skills/security-triage/references/example-report.md": {
+      "sha256": "ea93e8ea2c5eb51bd01f518b1dbc819a8b69be8e78eca4fc85cac050ebcf89a2",
       "mode": "0644"
     },
     "skills/security-triage/references/github-evidence.md": {
-      "sha256": "2210bc4c12feb79758b61ce31556ac832397608e590e84244b76142cc384650f",
+      "sha256": "3a34d417aa80ab06c1fc32e7493cfae1bdaf39e1f7be81d8c811626b0c4b99b1",
       "mode": "0644"
     },
     "skills/security-triage/references/manual-checks.md": {
-      "sha256": "597a8e45c78ad886000fb1e9464e6517da22826f028b0249ea79af99cd7f7c56",
+      "sha256": "3184340ad0bfccea7b6bd9c1bc0d8053bab198ed9b7234b1f9f8aa1a1a66c24e",
       "mode": "0644"
     },
     "skills/security-triage/references/nav-evidence.md": {
-      "sha256": "458e1439ca2a998711c8c4d82c1e99b963ad55a7f1446dfd364713f0cf512549",
+      "sha256": "21bc78cc9f35264233d5b0e1dc8400b554f0308aafa84e2274dec25ff0cfcd32",
       "mode": "0644"
     },
     "skills/security-triage/references/team-review-report.md": {
-      "sha256": "f14275570b0625f5e8a42c5bd65f2fe4288e3ae0eaeb76698f172f416f420904",
+      "sha256": "30c62eb76d6c68f8c5d46dd89007cf9e5bdf9cc1d69838f09dfc18042899bf05",
       "mode": "0644"
     },
     "skills/tdd/SKILL.md": {

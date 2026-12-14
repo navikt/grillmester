@@ -5,8 +5,8 @@
         "role": "Grillmester repository maintainer",
         "team": "Team eSyfo"
       },
-      "date": "2026-12-09",
-      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#151",
+      "date": "2026-12-14",
+      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#154",
       "status": "approved"
     },
     "organizationalRights": {
@@ -14,8 +14,8 @@
         "role": "Hovmester repository owner",
         "team": "Team eSyfo"
       },
-      "date": "2026-12-09",
-      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#151",
+      "date": "2026-12-14",
+      "decisionReference": "underlying decision: navikt/grillmester#56; current-content review: navikt/grillmester#154",
       "status": "approved"
     }
   },
@@ -35,11 +35,11 @@
         "produktledelse": "2a77ac3d0cf98878e8a0df3c23d250b881fe2873e7cea0e6f833432783cbef0f"
       }
     },
-    "contentLockSha256": "fe054b7e7a0a38fde655c8bd7d3dd3ec283a790d3138eced10f582b1d9377467",
+    "contentLockSha256": "b4a0a8c562fb60b44e32418271a66173ad69656c96d8981044346ddf2c2a9d90",
     "hovmester": {
       "repository": "navikt/hovmester",
       "revision": "48483bf32c2b6f89c31e7d50e25b5fe6fac45ca2"
     },
-    "provenanceSha256": "ae339df673ede361ba8164453d06b2368260d7bdc3968070471d20b06bfe2075"
+    "provenanceSha256": "228c69900e7f141eb3515a41e88f9f054e7e34a5912004002eefe8a18efd5c58"
   }
 }

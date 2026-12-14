@@ -286,7 +286,7 @@ Disse grensene gjør overlappende metoder enklere å velge:
 | Se layout, hierarki eller en brukerflyt | `design-prototype` | Visuell skisse; `aksel` gjør et valgt Figma-design om til kode. |
 | Bestemme hvor testene skal ligge, også integrasjons- og e2e-tester | `tdd` | Lager en kort testplan og holder testene få og plassert så høyt som det fortsatt er raskt. |
 | Kontrollere en ferdig diff eller forstå den sammen | `review` / `guided-review` | Egenkontroll versus interaktiv gjennomgang; `security-review` brukes ved relevante sikkerhets- og personvernspørsmål. |
-| Prioritere teamets sikkerhetsarbeid | `security-triage` | Fullprofilen. Sammenholder dekningen i tilgjengelige kilder og gir en rangert tiltaksliste med berørte repoer, ansvar og ferdigkriterier. |
+| Prioritere teamets sikkerhetsarbeid | `security-triage` | Fullprofilen. Sammenholder dekningen i tilgjengelige kilder og gir en rangert tiltaksliste med berørte repoer, ansvar og ferdigkriterier. Gjør rede for hvert CRITICAL- og HIGH-funn i produksjon. |
 | Etterprøve ett sikkerhetsvarsel eller vurdere en endring | `security-review` | Følger koden, dataflyten og driftsgrunnlaget for å vurdere faktisk eksponering og hva som kan bekrefte en rettelse. |
 | Bygge på eller feilsøke Nais, Texas, TokenX, Kafka, Cloud SQL eller observability | `nav-platform` | Rutetabell til én referanse per område, med både design og feilsøking. `diagnosing-bugs` finner og retter en kodefeil; `security-review` gir en bredere sikkerhetsvurdering. |
 | Få forrige svar forklart enklere | `/wait-what` | Kun manuelt. Ny forklaring med litt kontekst, korte setninger og repoets begreper. |
@@ -311,8 +311,9 @@ Den korte bestillingen bruker teamet ditt i Nais. Er du medlem av ett team,
 velges det uten spørsmål. Er du medlem av flere, spør agenten hvilket team du
 mener, med mindre du selv har valgt et standardteam. Rapporten sier hvilket
 team som ble valgt, og hvordan. «Dette repoet» og navngitte repoer eller apper
-går foran teamvalget. At et team kan deploye fra et repo, eller at du ser
-teamet i en oversikt, gjør ikke teamet til eier av repoet.
+går foran teamvalget, og et navngitt team byttes aldri ut med teamene du selv
+er med i. At et team kan deploye fra et repo, eller at du ser teamet i en
+oversikt, gjør ikke teamet til eier av repoet.
 
 Produksjonsdekningen kommer fra Nais. Mangler Nais MCP eller tilgang, sier
 rapporten hvilke oppslag som mangler og hvilke arbeidslaster som derfor ikke

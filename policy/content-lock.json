@@ -75,6 +75,11 @@
       "repository": "navikt/copilot",
       "revision": "381a544c6ddc5a144ad55f11be84a13e060c81b4",
       "note": "Adapted the Aksel MCP lookup route, the Figma-to-code confidence order and the version 8 codemod table from aksel-builder into the much smaller aksel skill, whose rules and structure were chosen by measurement here; its other eight references are not imported."
+    },
+    "nav-security-triage": {
+      "repository": "navikt/copilot",
+      "revision": "c9b3a2ceeec1055a4273c1d6b56306d6340570e4",
+      "note": "Head of the unmerged navikt/copilot#3915, which started from this repository's security-triage and was revised by its maintainer after pilots. Adapted its triage rules, Nais reads, report template and worked example; its user-only invocation, Norwegian description, metadata and evaluations are not imported."
     }
   },
   "agents": {
@@ -290,7 +295,14 @@
       "disposition": "adapted"
     },
     "security-review": {"source": "pilot", "sourcePath": ".github/skills/security-review", "disposition": "adapted"},
-    "security-triage": {"source": "grillmester", "sourcePath": "plugin/skills/security-triage", "disposition": "original"},
+    "security-triage": {
+      "source": "grillmester",
+      "sourcePath": "plugin/skills/security-triage",
+      "lineage": [
+        {"source": "nav-security-triage", "sourcePath": "skills/security-triage"}
+      ],
+      "disposition": "original"
+    },
     "tdd": {
       "source": "pilot",
       "sourcePath": ".github/skills/tdd",

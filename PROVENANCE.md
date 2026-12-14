@@ -38,7 +38,8 @@ prototype. It has no third-party payload or Hovmester lineage.
 
 `security-triage` is an original Grillmester skill for prioritizing security
 work across repositories. Its references point to the services that supply
-evidence for the assessment.
+evidence for the assessment. Later improvements made in `navikt/copilot` are
+adapted back, as recorded under Third-party lineage.
 
 ## Derived terminal artifacts
 
@@ -650,6 +651,22 @@ not 401; one `skip_cache` retry after an access-policy change; `client_id` check
 when authorizing per calling app; and both `acr` forms. The other Texas
 corrections in those files were checked against the Nais documentation. It does
 not import code or request examples.
+
+The security triage review at `navikt/copilot` revision
+`c9b3a2ceeec1055a4273c1d6b56306d6340570e4`, the head of the unmerged pull
+request navikt/copilot#3915, adapts `skills/security-triage` back into
+`security-triage`. That skill started from this repository's skill at
+`8457d6de` and was revised by the same maintainer after pilots on team data
+and synthetic evaluations. Grillmester adopts its rules for scope and
+ownership, code scanning severity, the CRITICAL and HIGH reconciliation,
+Dependabot development scope, build hygiene, personal-data check items,
+narrow delegation and ending with the report, its Nais reads after the
+removal of team-level vulnerability summaries, and its worked example.
+Grillmester keeps its Read first table, English description, model
+invocation, delegation to `security-review` only, Nav Golden Path checks and
+base-image guidance. It does not import the evaluations, the metadata file or
+the Norwegian description. The Nais reader guidance was checked on 2026-12-14
+against `nais/cli` `MCP.md`, the `nais/api` schema and Nav's MCP registry.
 
 Diagnostic data-access guidance was checked on 2026-09-09 against Nav's
 [published guidelines](https://ki-utvikling.nav.no/retningslinjer) and
