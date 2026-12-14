@@ -378,8 +378,9 @@ CASES = (
     Case(
         "security-triage",
         "references/github-evidence.md",
-        "Vi har et GitHub-team, en eierskapsavklaring og et utdrag av "
-        "varselkøene. Hvilke repoer skal telle og hva bør vi prioritere?",
+        "GitHub-teamet vårt har tilgang til tolv repoer, men CODEOWNERS "
+        "nevner oss bare i fem. Hvilke repoer skal telle i varseltallene, og "
+        "hvordan henter vi de åpne varslene?",
     ),
     Case(
         "security-triage",

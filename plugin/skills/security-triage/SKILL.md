@@ -148,16 +148,11 @@ new, changed, still open and verified resolved items.
 
 - The first recommendation matches the top-ranked action, and every
   selected asset appears in coverage.
-- Every CRITICAL or HIGH finding for a production workload has a row in the
-  report's reconciliation, with an action or a stated reason for leaving it
-  out. Within the sources in scope, reconcile included image findings and
-  the Dependabot and code scanning alerts of the source repository,
-  including development, test and mock code.
-- The only exception is a Nais image finding with an assessment when the
-  user explicitly requests `EXCLUDE`. Apply that filter to the image finding
-  counts and rows. Keep matching in-scope GitHub alerts in the
-  reconciliation and alert count. State the effective suppression scope in
-  coverage, or mark it as unknown.
+- The CRITICAL and HIGH reconciliation follows the row and list rules in
+  the [report template](references/team-review-report.md#critical-and-high-reconciliation).
+  Each finding for a production workload has a row or an entry below the
+  table, with an action or a stated reason for leaving it out. Coverage
+  states the effective suppression scope, or marks it as unknown.
 - Every other known CRITICAL or HIGH alert in scope also has an action or a
   stated reason. Mark sources outside the scope as excluded, not as checked.
 - Each grouped action names the direct dependency or image layer that

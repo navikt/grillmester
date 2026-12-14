@@ -499,7 +499,7 @@
       "mode": "0644"
     },
     "skills/security-triage/SKILL.md": {
-      "sha256": "4a3902d8d1e980e12e3dc07ec95e38c0cf8cd6b85e5977b4868c72b6ab6f2aac",
+      "sha256": "7861532b44e9c8b33ea3c847259bea96eec5484ff730f772ba6ac68d19d1eeee",
       "mode": "0644"
     },
     "skills/security-triage/references/example-report.md": {
@@ -515,7 +515,7 @@
       "mode": "0644"
     },
     "skills/security-triage/references/nav-evidence.md": {
-      "sha256": "4880397ab98b86fd191210ae0b9e0fba732e9b33727b539806813e834a934303",
+      "sha256": "9a2d90d95f2340cbd53dfcefd1239e6e44031c20ce4837da9f9ad010709b25b5",
       "mode": "0644"
     },
     "skills/security-triage/references/team-review-report.md": {

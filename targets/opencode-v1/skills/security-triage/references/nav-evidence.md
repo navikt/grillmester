@@ -116,7 +116,10 @@ reader that can do so or a pre-filtered extract. If safe detail is
 unavailable, record the coverage gap.
 
 Inspect the active schema for the application or job. Page through
-`vulnerabilityFindings` with the same filter on every page. For the CRITICAL
+`vulnerabilityFindings` with the same filter on every page. These reads follow
+current deployments, so compare the digests in the pages with the deployed
+digests read before and after paging. If a rollout changed them, read the
+affected workload again or mark the reconciliation partial. For the CRITICAL
 and HIGH reconciliation across a team, `Team.vulnerabilityFindings` with the
 `environments` filter and `severities: [CRITICAL, HIGH]` selects the matching
 findings of every workload at once, and its `summary` gives server-side
@@ -148,11 +151,13 @@ that digest came after the rollout. `get_workload_vulnerability_status` checks
 the digest, the successful scan and the error, and its `verified: true` does
 not mean zero findings. Without that tool, read the state from
 `vulnerabilityCoverage`. On either path, compare the scan time with the
-rollout yourself. Between the two reads, check the advisory in the findings
-for that digest, with suppressed findings included, regardless of severity. An
-empty result counts only for that digest and scan. If either read shows
-another digest, another scan time, another status or a current error, treat
-the findings as last known and leave closure open. A pending scan, stale
+rollout yourself. Between the two reads, look the advisory up by its ID or
+alias in the findings for that digest, with suppressed findings included,
+regardless of severity. If you narrow by package, use the version-independent
+package key, not the old package URL, and check which versions the new digest
+contains. An empty result counts only for that digest and scan. If either read
+shows another digest, another scan time, another status or a current error,
+treat the findings as last known and leave closure open. A pending scan, stale
 digest or missing SBOM leaves the corresponding claim open. A library or
 workflow without a workload needs consumer evidence.
 
