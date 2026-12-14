@@ -116,38 +116,44 @@ reader that can do so or a pre-filtered extract. If safe detail is
 unavailable, record the coverage gap.
 
 Inspect the active schema for the application or job. Page through
-`vulnerabilityFindings` with the same filter on every page. For the
-CRITICAL and HIGH reconciliation across a team, `Team.vulnerabilityFindings`
-with the `environments` filter and `severities: [CRITICAL, HIGH]` selects the
-matching findings of every workload at once, and its `summary` gives
-server-side counts. Use that severity filter for the reconciliation rows
-only. Use the unfiltered overviews and package totals for coverage. They
-cannot show which advisory matches an installed version or whether a fix
-exists, so read findings narrowly at any severity where they could change the
-ranking, such as a package shared by several workloads. Count what an action
-removes only from findings matched to its fix, such as those whose fixed
-version the upgrade reaches, or to a package removal shown to eliminate them. Check known-exploited findings at every severity with
-`onlyKnownExploited: true` and no severity filter, since KEV listing does not
-depend on severity. Match the workload, image digest, advisory ID or alias
-and installed package URL. Select the fixed version, `knownExploited`,
-`epss { score date }` and `suppression { state }` for that workload. Leave
-out advisory descriptions, suppression reasons, actor details and other free
-text. On an error or partial data, do not repeat the error text or read a
-missing answer as zero. Mark the affected lookup as could not be confirmed
-and keep the known coverage. For one digest, count distinct
+`vulnerabilityFindings` with the same filter on every page. For the CRITICAL
+and HIGH reconciliation across a team, `Team.vulnerabilityFindings` with the
+`environments` filter and `severities: [CRITICAL, HIGH]` selects the matching
+findings of every workload at once, and its `summary` gives server-side
+counts. Use that severity filter for the reconciliation rows only. Use the
+overviews and package totals without a severity filter, and with the selected
+suppression scope, for coverage. They cannot show which advisory matches an
+installed version or whether a fix exists, so read findings narrowly at any
+severity where they could change the ranking, such as a package shared by
+several workloads. Count what an action removes only from findings whose
+advisory places the target version outside every affected range, or from a
+package removal shown to eliminate them. A fixed version on another release
+line does not show that the target version is fixed. Check known-exploited
+findings at every severity with `onlyKnownExploited: true` and no severity
+filter, since KEV listing does not depend on severity. Match the workload,
+image digest, advisory ID or alias and installed package URL. Select the fixed
+version, `knownExploited`, `epss { score date }` and `suppression { state }`
+for that workload. Leave out advisory descriptions, suppression reasons, actor
+details and other free text. On an error or partial data, do not repeat the
+error text or read a missing answer as zero. Mark the affected lookup as could
+not be confirmed and keep the known coverage. For one digest, count distinct
 advisory/package-version pairs and keep the dependency paths needed to choose
 a fix. Count each image scan once across replicas.
 
 For a shared base or library, check each consumer's build input and rollout.
-`get_workload_vulnerability_status` can confirm the expected digest and scan
-readiness after rollout. Its `verified: true` does not mean zero findings.
-Without that tool, verify through `vulnerabilityCoverage` that the workload
-runs the expected digest with `SCANNED`, a successful scan after the rollout
-and no current scan error. Under `SCANNED` with an error, treat the findings
-as last known and leave closure open. Check the advisory in a fresh scan of that digest with suppressed findings
-included, regardless of severity. A pending scan, stale digest or missing
-SBOM leaves the corresponding claim open. A library or workflow without a
-workload needs consumer evidence.
+Before closing a finding, confirm that the workload runs the expected digest
+with `SCANNED`, a successful scan of that digest after the rollout and no
+current scan error. `get_workload_vulnerability_status` checks the digest, the
+successful scan and the error, and its `verified: true` does not mean zero
+findings. Without that tool, read the same from `vulnerabilityCoverage`. On
+either path, compare the scan time with the rollout yourself. Under `SCANNED`
+with an error, treat the findings as last known and leave closure open. Then
+check the advisory in the findings for that digest and scan, with suppressed
+findings included, regardless of severity. An empty result counts only for
+that digest and scan. Confirm afterwards that the digest and scan are
+unchanged, and leave closure open if either changed. A pending scan, stale
+digest or missing SBOM leaves the corresponding claim open. A library or
+workflow without a workload needs consumer evidence.
 
 Nav's Golden Path recommends a minimal, distroless runtime image and shows
 Chainguard from Nav's pull-through registry. The playbook also documents

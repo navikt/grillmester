@@ -92,12 +92,12 @@ Put each row in one bucket:
   vulnerable code and that the build puts it into the digest's runtime
   artifact. A build input alone is not enough. Evidence of the affected
   version in the digest outweighs the Dependabot scope.
-- **Not in production or development scope**: a complete package list for
-  the digest without the package or with a fixed version, a deployed
-  revision that contains the fix, a build that leaves the code out of the
-  runtime artifact, or Dependabot `development` scope when no evidence
-  places the affected version in the digest. Say which basis applies, and
-  call a development scope declared, not verified. Judge test, mock and
+- **Not in production or development scope**: a complete package list for the
+  digest without the package or with a version outside every affected range, a
+  deployed revision that contains the fix, a build that leaves the code out of
+  the runtime artifact, or Dependabot `development` scope when no evidence
+  places the affected version in the digest. Say which basis applies, and call
+  a development scope declared, not verified. Judge test, mock and
   fixture code by the build configuration, not the file name. Test or mock
   code that the build puts into the runtime artifact follows the rule for
   code above.

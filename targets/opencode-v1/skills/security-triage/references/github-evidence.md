@@ -17,14 +17,16 @@ definition, coverage and defaults before treating a missing value as evidence.
 
 Where the register is incomplete, page through the GitHub team's repository
 list. The list also contains repositories the team can only access, so it
-gives candidates, not ownership. Include a repository only when CODEOWNERS,
-a Nais deployment of one of the team's workloads or the register confirms it.
-A deployment shows which repository a team's workload comes from, not who
-maintains it, so record the maintainer separately and propose the owner of a
-fix from that. Search the organization's CODEOWNERS files for the exact team handle
-to find candidates beyond that list, and read each effective file on its
-default branch. Record any limits on the search. Check
-[CODEOWNERS errors](https://docs.github.com/en/rest/repos/repos#list-codeowners-errors)
+gives candidates, not ownership. Count a repository's alerts in the team's
+ranking and totals only when CODEOWNERS, the register or the team itself
+confirms that the team maintains it. A Nais deployment of one of the team's
+workloads shows which repository the workload comes from, not who maintains
+it. Keep that workload's exposure in the team's view, record the maintainer
+separately and propose the owner of a fix from that. Search the organization's
+CODEOWNERS files for the exact team handle to find candidates beyond that
+list, and read each effective file on its default branch. Record any limits on
+the search. Check [CODEOWNERS
+errors](https://docs.github.com/en/rest/repos/repos#list-codeowners-errors)
 when a rule conflicts with permissions. Reconcile the results with Nais
 deployments and deploy grants and the team's own catalog. Include shared
 libraries and reusable workflows. A path-specific rule names an owner for that
