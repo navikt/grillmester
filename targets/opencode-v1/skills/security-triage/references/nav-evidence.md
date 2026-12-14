@@ -121,11 +121,12 @@ CRITICAL and HIGH reconciliation across a team, `Team.vulnerabilityFindings`
 with the `environments` filter and `severities: [CRITICAL, HIGH]` selects the
 matching findings of every workload at once, and its `summary` gives
 server-side counts. Use that severity filter for the reconciliation rows
-only. Use the unfiltered overviews and package totals for coverage and to
-count what each action removes. They cannot show which advisory matches an
-installed version or whether a fix exists, so read findings narrowly at any
-severity where they could change the ranking, such as a package shared by
-several workloads. Check known-exploited findings at every severity with
+only. Use the unfiltered overviews and package totals for coverage. They
+cannot show which advisory matches an installed version or whether a fix
+exists, so read findings narrowly at any severity where they could change the
+ranking, such as a package shared by several workloads. Count what an action
+removes only from findings matched to its fix, such as those whose fixed
+version the upgrade reaches, or to a package removal shown to eliminate them. Check known-exploited findings at every severity with
 `onlyKnownExploited: true` and no severity filter, since KEV listing does not
 depend on severity. Match the workload, image digest, advisory ID or alias
 and installed package URL. Select the fixed version, `knownExploited`,
@@ -140,7 +141,10 @@ a fix. Count each image scan once across replicas.
 For a shared base or library, check each consumer's build input and rollout.
 `get_workload_vulnerability_status` can confirm the expected digest and scan
 readiness after rollout. Its `verified: true` does not mean zero findings.
-Check the advisory in a fresh scan of that digest with suppressed findings
+Without that tool, verify through `vulnerabilityCoverage` that the workload
+runs the expected digest with `SCANNED`, a successful scan after the rollout
+and no current scan error. Under `SCANNED` with an error, treat the findings
+as last known and leave closure open. Check the advisory in a fresh scan of that digest with suppressed findings
 included, regardless of severity. A pending scan, stale digest or missing
 SBOM leaves the corresponding claim open. A library or workflow without a
 workload needs consumer evidence.

@@ -47,7 +47,7 @@ GitHub extract G1 covers all pages of open alerts in the accessible queues. A pr
 | `merkeverk-tjenester` | 0 | 1 (CS-3, test code) | 0 | 0 |
 | `merkeverk-format` | 1 (EX-2) | No read access | 0 | 1 (#8) |
 
-Nais extract N1 shows completed scans of the two digests running in production. The digests have short names in the example.
+Nais extract N1 shows completed scans of the two digests running in production, with assessed and unassessed findings included (`INCLUDE`). The digests have short names in the example.
 
 | Repository | Workload | Digest | Open findings |
 |---|---|---|---|
