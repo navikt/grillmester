@@ -12,9 +12,13 @@ med personopplysninger eller interne lenker. Et nytt bilde skal føres i
 ## Slik er en presentasjon bygd
 
 - `startDeck` starter decken med tittel, lysbilder, rom, stiler og utskrift.
-  Den kalles i `src/main.tsx`, eller i `src/visning.jsx` i `design-og-ki`.
+  Den kalles i `src/main.tsx`.
 - Lysbildene ligger i `src/slides/`, ett per fil, i rekkefølge i
   `src/slides/index.ts`.
+- `design-og-ki` er bygd annerledes: kapitlene står i `chapters` i
+  `src/kart.jsx`, `Kart` tegner dem, og `src/visning.jsx` gjør dem til
+  lysbilder. `rull.html` viser det samme kartet som en side du ruller
+  gjennom.
 - Et lysbilde er et objekt med `id`, `title` og `Component`. `id` står i
   adressen, så bruk små bokstaver, tall og bindestrek.
 - Byggesteg: sett `steps` på lysbildet, og `data-from="2"` eller
@@ -25,16 +29,18 @@ med personopplysninger eller interne lenker. Et nytt bilde skal føres i
 ## Se på lysbildene
 
 Kjør `pnpm --filter <navn> dev` i denne mappen. Decken kjører da på
-<http://localhost:5173/>. `#/<id>` åpner et lysbilde, og `#/<id>/2` åpner det
-på steg 2. `?stil=dag` velger stil, og `?print` viser alle lysbildene med alle
-steg. Se på lysbildet du har endret, i hvert steg, før du sier at det er
-ferdig.
+adressen Vite skriver ut, vanligvis <http://localhost:5173/>. `#/<id>` åpner
+et lysbilde, og `#/<id>/2` åpner det på steg 2. `?stil=dag` velger stil, og
+`?print` viser alle lysbildene med alle steg. Se på lysbildet du har endret,
+i hvert steg, før du sier at det er ferdig. I `design-og-ki` skal også
+`/rull.html` se riktig ut.
 
 ## Kommentarer
 
-Den som lager presentasjonen, kommenterer med K mens `pnpm dev` kjører.
-Kommentarene ligger i `<navn>/.local-notes/kommentarer.json`. Når du blir
-bedt om å ta kommentarene:
+Den som lager presentasjonen, kommenterer med K mens
+`pnpm --filter <navn> dev` kjører. Kommentarene ligger i
+`<navn>/.local-notes/kommentarer.json`. Når du blir bedt om å ta
+kommentarene:
 
 1. Ta dem som har `"status": "open"`. `page` er `id`-en til lysbildet,
    `step` er steget, og `target`, `x` og `y` viser hvor på scenen det ble

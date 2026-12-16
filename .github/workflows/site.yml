@@ -53,7 +53,19 @@ jobs:
         working-directory: site
         run: pnpm run build
 
+      # Pull requests from forks and from Dependabot get no secrets. They build
+      # the site without the presentations; main always builds them.
+      - name: Check for the package token
+        id: token
+        env:
+          READER_TOKEN: ${{ secrets.READER_TOKEN }}
+        run: |
+          if [ -n "$READER_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install presentation dependencies
+        if: steps.token.outputs.present == 'true' || github.event_name != 'pull_request'
         working-directory: presentasjoner
         run: pnpm install --frozen-lockfile
         env:
@@ -61,10 +73,12 @@ jobs:
           NPM_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
 
       - name: Build presentations
+        if: steps.token.outputs.present == 'true' || github.event_name != 'pull_request'
         working-directory: presentasjoner
         run: pnpm run build
 
       - name: Add presentations to the site
+        if: steps.token.outputs.present == 'true' || github.event_name != 'pull_request'
         run: |
           for dist in presentasjoner/*/dist; do
             name="$(basename "$(dirname "$dist")")"
