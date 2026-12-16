@@ -1,0 +1,296 @@
+/*
+ * The team over time. Everything sits on one axis, so a change of scale
+ * moves every mark at once. Heights are fixed, so the picture stays put
+ * while things come into it.
+ */
+.timeline {
+  /* One switch for every movement in the picture: 0 turns them off. */
+  --timeline-motion: 1;
+  --timeline-zoom: calc(var(--timeline-motion) * 900ms);
+  --timeline-fade: calc(var(--timeline-motion) * 400ms);
+  --timeline-quick: calc(var(--timeline-motion) * 250ms);
+  --timeline-draw: calc(var(--timeline-motion) * 1100ms);
+  --timeline-wait: calc(var(--timeline-motion) * 600ms);
+  --timeline-line: color-mix(in srgb, var(--deck-fg) 58%, var(--deck-bg));
+  position: relative;
+  flex: none;
+  width: 1696px;
+  height: 382px;
+}
+
+.timeline[data-lane="docs"] {
+  height: 448px;
+}
+
+/* The axis: years on top, and the months of 2026 when there is room */
+
+.timeline__year,
+.timeline__today,
+.timeline__agents {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  transition:
+    left var(--timeline-zoom) var(--deck-easing),
+    opacity var(--timeline-fade) var(--deck-easing);
+}
+
+.timeline__year {
+  top: 0;
+  border-left: 2px solid color-mix(in srgb, var(--deck-fg) 14%, transparent);
+}
+
+.timeline__year span,
+.timeline__today span {
+  position: absolute;
+  top: -4px;
+  left: 12px;
+  color: var(--deck-muted);
+  font-family: var(--deck-font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.timeline__month {
+  position: absolute;
+  top: 34px;
+  color: var(--deck-muted);
+  font-family: var(--deck-font-mono);
+  font-size: 24px;
+  line-height: 1;
+  opacity: 0;
+  translate: -50% 0;
+  transition:
+    left var(--timeline-zoom) var(--deck-easing),
+    opacity var(--timeline-quick);
+}
+
+.timeline__today {
+  top: 0;
+  border-left: 3px dashed color-mix(in srgb, var(--deck-fg) 50%, transparent);
+  opacity: 0;
+}
+
+.timeline__today span {
+  color: var(--deck-fg);
+}
+
+.timeline[data-scale="zoomed"] .timeline__month,
+.timeline[data-scale="zoomed"] .timeline__today {
+  opacity: 1;
+  transition:
+    left var(--timeline-zoom) var(--deck-easing),
+    opacity var(--timeline-fade) var(--timeline-wait);
+}
+
+/* People: a figure where someone came, a line for as long as they stayed */
+
+.timeline__lanes {
+  position: absolute;
+  top: 66px;
+  right: 0;
+  left: 0;
+  height: 316px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent
+  );
+}
+
+.timeline__stay,
+.timeline__later {
+  position: absolute;
+  height: 8px;
+  border-radius: 4px;
+  transition:
+    left var(--timeline-zoom) var(--deck-easing),
+    width var(--timeline-zoom) var(--deck-easing),
+    background-color var(--timeline-fade),
+    opacity var(--timeline-fade);
+}
+
+.timeline__stay {
+  background-color: var(--timeline-line);
+}
+
+/* Head and shoulders, standing on the start of the line */
+.timeline__stay::before,
+.timeline__later--new::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 34px;
+  background-color: inherit;
+  content: "";
+  mask: var(--deck-figure) center / contain no-repeat;
+}
+
+/* Those who came before the first year have no figure at the edge */
+.timeline__stay[data-early]::before {
+  display: none;
+}
+
+.timeline__stay[data-me] {
+  background-color: var(--deck-fg);
+}
+
+/* Where someone left. Red only once the slide says what left with them. */
+.timeline__stay[data-ended]::after,
+.timeline__later[data-ended]::after {
+  position: absolute;
+  top: -7px;
+  right: -11px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 5px solid var(--deck-risk);
+  border-radius: 50%;
+  background: var(--deck-bg);
+  content: "";
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity var(--timeline-quick),
+    scale var(--timeline-quick) var(--deck-easing);
+}
+
+.timeline[data-leavers] .timeline__stay[data-ended] {
+  background-color: color-mix(in srgb, var(--deck-fg) 24%, var(--deck-bg));
+}
+
+.timeline[data-leavers] .timeline__stay[data-ended]::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.timeline__me {
+  position: absolute;
+  font-family: var(--deck-font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  translate: 0 -58px;
+  transition: left var(--timeline-zoom) var(--deck-easing);
+}
+
+/* After today: the lines go on, dashed, and one seat changes hands */
+
+.timeline__later {
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    to right,
+    var(--timeline-line) 0 14px,
+    transparent 14px 24px
+  );
+  opacity: 0;
+}
+
+.timeline__later--new::before {
+  background-color: var(--deck-fg);
+}
+
+.timeline__later[data-ended]::after {
+  border-color: var(--deck-fg);
+}
+
+/* The months ahead come in once the line for what is written is drawn */
+.timeline[data-ahead] .timeline__later,
+.timeline[data-ahead] .timeline__later[data-ended]::after {
+  opacity: 1;
+  scale: 1;
+  transition-delay: var(--timeline-draw);
+}
+
+/* January 2026: the agents arrive */
+
+.timeline__agents {
+  top: 30px;
+  border-left: 5px solid var(--deck-accent);
+  opacity: 0;
+  translate: -2px 0;
+}
+
+.timeline__agents::before {
+  position: absolute;
+  top: -6px;
+  left: -16px;
+  width: 27px;
+  height: 27px;
+  border-radius: 5px;
+  background: var(--deck-accent);
+  content: "";
+  rotate: 45deg;
+}
+
+.timeline[data-agents] .timeline__agents {
+  opacity: 1;
+}
+
+/* What is written down: the line that stays when people change */
+
+.timeline__docs {
+  position: absolute;
+  top: 400px;
+  right: 0;
+  height: 40px;
+  opacity: 0;
+  transition:
+    left var(--timeline-zoom) var(--deck-easing),
+    opacity var(--timeline-fade);
+}
+
+.timeline__docs span {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-right: 28px;
+  color: var(--deck-shared);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+
+.timeline__docs::before {
+  position: absolute;
+  top: 7px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--deck-shared);
+  content: "";
+}
+
+.timeline__docs::after {
+  position: absolute;
+  inset: 13px 0;
+  background: var(--deck-shared);
+  content: "";
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale var(--timeline-draw) var(--deck-easing)
+    var(--timeline-quick);
+}
+
+.timeline[data-docs] .timeline__docs {
+  opacity: 1;
+}
+
+.timeline[data-docs] .timeline__docs::after {
+  scale: 1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline {
+    --timeline-motion: 0;
+  }
+}

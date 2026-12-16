@@ -446,6 +446,16 @@ material. The new name is outside the naming scope of #56, so the review in #151
 covers the name `los`. The rights journal binds the renamed content, the content lock
 and this provenance record while preserving the underlying decision in #56.
 
+PR [#155](https://github.com/navikt/grillmester/pull/155) reviews the talks in
+`presentasjoner/`, which are recorded under Presentations below. Their text
+and slide code are original material by the maintainers. Their third-party
+material is a quotation of the `grill-me` skill from `mattpocock/skills` under
+the MIT License, the LobeHub Icons logos under the MIT License, the Bricolage
+Grotesque font under the SIL Open Font License 1.1, and the Apple and GitHub
+Copilot marks shown in two illustrations. Nothing in the Hovmester-imported
+rights scope changes. The rights journal binds this provenance record while preserving the
+underlying decision in #56.
+
 Imported skills:
 
 - `accessibility-review`, `produktledelse`, `dulting`; `okr`, `team-status` and
@@ -567,6 +577,32 @@ Reviewed SHA-256 digests:
 
 - `grillmester-hero.jpg`: `4699ba58533d68d088e5767aaad10390991f43810aeb6fb5799e665c750daffb`
 - `grillmester-avatar.png`: `25fedb436679b5dcd5b7d79741ea61d93e73f9ad6577a8ed85d6ce499fe2122b`
+
+## Presentations
+
+The text and slide code of the talks in `presentasjoner/` are original
+material by the maintainers. They are built with `@navikt/lysark` from `navikt/lysark` (MIT License), which is
+installed from GitHub Packages and not copied into this repository.
+
+- `presentasjoner/ki-i-produktteam/src/assets/grillmester.jpg` is the reviewed
+  `docs/assets/grillmester-hero.jpg`, with the same digest.
+- `presentasjoner/design-og-ki/bilder/grillmester-utsnitt.jpg` is a crop of
+  the same artwork.
+- `presentasjoner/ki-i-produktteam/src/slides/GrillMe.tsx` quotes the
+  `grill-me` skill as it stood in `mattpocock/skills` in March 2026, under the
+  MIT License, and names the repository and its author on the slide.
+- The illustrations `mac.webp`, `repo.webp`, `skills.webp` and
+  `mac-og-sandbox.jpg` in `presentasjoner/design-og-ki/bilder/` were chosen
+  by the maintainers for the talk. How they were made is not recorded.
+  `mac.webp` and `mac-og-sandbox.jpg` show the Apple logo, and
+  `mac-og-sandbox.jpg` shows the GitHub Copilot mark.
+- The model and client logos in `presentasjoner/design-og-ki/bilder/*.svg`
+  come from LobeHub Icons under the MIT License. The notice is in
+  `presentasjoner/design-og-ki/bilder/IKONLISENS.txt`. These marks, and the
+  marks in the illustrations, belong to their owners and only name their
+  products.
+- Bricolage Grotesque in `presentasjoner/design-og-ki/src/skrift/` is under
+  the SIL Open Font License 1.1, with the license in `OFL.txt` next to it.
 
 ## Third-party lineage
 

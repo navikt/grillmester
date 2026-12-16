@@ -1,0 +1,104 @@
+/*
+ * A grilling session: a few people and one screen. The room is drawn in
+ * the colour for what the team does together, the agent in its own.
+ */
+.session {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  margin: 0;
+}
+
+.session__room {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  height: 310px;
+  padding-top: 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 4px solid var(--deck-shared);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--deck-shared) 9%, var(--deck-bg));
+}
+
+.session__screen {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  width: 236px;
+  height: 138px;
+  box-sizing: border-box;
+  border: 4px solid color-mix(in srgb, var(--deck-fg) 55%, var(--deck-bg));
+  border-radius: 14px;
+  background: var(--deck-bg);
+}
+
+.session__agent {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  background: var(--deck-accent);
+  rotate: 45deg;
+}
+
+.session__name {
+  color: var(--deck-accent);
+  font-family: var(--deck-font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.session__people {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+/* A head and shoulders, seen from behind */
+.session__person {
+  position: relative;
+  width: 80px;
+  height: 100px;
+}
+
+.session__person::before,
+.session__person::after {
+  position: absolute;
+  left: 50%;
+  background: var(--deck-fg);
+  content: "";
+  translate: -50% 0;
+}
+
+.session__person::before {
+  top: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.session__person::after {
+  bottom: 0;
+  width: 80px;
+  height: 42px;
+  border-radius: 40px 40px 0 0;
+}
+
+.session figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.session figcaption small {
+  color: var(--deck-muted);
+  font-size: 34px;
+  font-weight: 500;
+}

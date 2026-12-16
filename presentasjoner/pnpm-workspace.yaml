@@ -1,0 +1,9 @@
+packages:
+  - "*"
+
+# Versions must be three days old before they are installed. Lysark is
+# published from navikt/lysark and is used as soon as it is out.
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "@navikt/lysark"
+blockExoticSubdeps: true

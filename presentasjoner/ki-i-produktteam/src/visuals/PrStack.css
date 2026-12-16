@@ -1,0 +1,74 @@
+/*
+ * A pile of pull requests that grows past the bottom of the slide. The
+ * cards drop in one build step at a time.
+ */
+.pr-stack {
+  --card-width: 900px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.pr-stack__pile {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-stack__item {
+  --deck-reveal-offset: -60px;
+  position: absolute;
+  top: calc(var(--i) * 52px);
+  left: calc(50% - var(--card-width) / 2 + var(--shift) * 6px);
+}
+
+.pr-stack__item[data-revealed] {
+  transition-delay: calc(var(--n) * 40ms);
+}
+
+.pr-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 28px;
+  width: var(--card-width, 900px);
+  height: 112px;
+  padding: 0 36px;
+  box-sizing: border-box;
+  border: 3px solid color-mix(in srgb, var(--deck-fg) 30%, var(--deck-bg));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--deck-fg) 7%, var(--deck-bg));
+  box-shadow: 0 18px 40px rgb(0 0 0 / 30%);
+  rotate: var(--tilt);
+}
+
+.pr-card__icon {
+  width: 44px;
+  height: 44px;
+  color: var(--deck-accent);
+}
+
+.pr-card__title {
+  height: 22px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--deck-fg) 34%, transparent);
+}
+
+.pr-card__diff {
+  font-family: var(--deck-font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pr-card__added {
+  color: var(--deck-accent);
+}
+
+.pr-card__removed {
+  color: var(--deck-muted);
+}
