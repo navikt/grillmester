@@ -1,0 +1,141 @@
+/* Boxes in a row with arrows between them, and who does each step above. */
+.flow {
+  --node-width: 480px;
+  --arrow-width: 88px;
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__step {
+  display: flex;
+  align-items: flex-end;
+}
+
+.flow__arrow {
+  flex: none;
+  width: var(--arrow-width);
+  height: 32px;
+  margin: 0 14px 108px;
+  fill: none;
+  stroke: var(--deck-muted);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The same line width as the card borders, however wide the arrow is */
+.flow__arrow path {
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__item {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.flow__actors {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 56px;
+}
+
+.flow__actor--person {
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--deck-fg);
+}
+
+.flow__actor--team {
+  width: 112px;
+  height: 32px;
+  background:
+    radial-gradient(circle, var(--deck-fg) 14px, transparent 15px) 0 0 / 37px
+    32px repeat-x;
+}
+
+.flow__actor--ki {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  border-radius: 6px;
+  background: var(--deck-accent);
+  rotate: 45deg;
+}
+
+/* A filled card, the same height in the whole row. */
+.flow__node {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  width: var(--node-width);
+  height: 300px;
+  padding: 36px 36px;
+  box-sizing: border-box;
+  border: 4px solid color-mix(in srgb, var(--deck-fg) 30%, var(--deck-bg));
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--deck-fg) 6%, var(--deck-bg));
+}
+
+.flow__label {
+  font-size: var(--deck-size-lead);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.flow__detail {
+  color: var(--deck-muted);
+  font-size: var(--deck-size-body);
+  line-height: 1.2;
+}
+
+/* What the team does together */
+.flow__step--shared .flow__node {
+  border-color: var(--deck-shared);
+  background: color-mix(in srgb, var(--deck-shared) 10%, var(--deck-bg));
+}
+
+/* A step that is only there in name is what went wrong. */
+.flow__step--ghost .flow__node {
+  border-style: dashed;
+  border-color: var(--deck-risk);
+  background: none;
+  color: var(--deck-risk);
+}
+
+.flow__step--ghost .flow__detail {
+  color: var(--deck-risk);
+}
+
+.flow__step--ghost .flow__actor--person {
+  border: 4px dashed var(--deck-risk);
+  background: none;
+}
+
+/* The arrows to and from what the team does together */
+.flow__step--shared .flow__arrow,
+.flow__step--shared + .flow__step .flow__arrow {
+  stroke: var(--deck-shared);
+}
+
+/* Two or three steps: low boxes with only a label in each */
+.flow[data-count="2"] {
+  --node-width: 720px;
+}
+
+.flow[data-count="2"] .flow__node,
+.flow[data-count="3"] .flow__node {
+  align-content: center;
+  height: 180px;
+}
+
+.flow[data-count="2"] .flow__arrow,
+.flow[data-count="3"] .flow__arrow {
+  margin-bottom: 74px;
+}

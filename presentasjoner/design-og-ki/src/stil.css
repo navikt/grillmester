@@ -1,0 +1,94 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./skrift/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --deck-letterbox: #fff;
+  --deck-bg: #fff;
+  --deck-fg: #211d50;
+  --deck-font-body: "Helvetica Neue", Arial, sans-serif;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --deck-slide-shift: 0px;
+}
+.kart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--deck-font-body);
+  fill: #211d50;
+}
+.kart text { text-rendering: geometricPrecision; }
+.kart .mast-type { font-size: 26px; font-weight: 500; fill: #494959; }
+.kart .folio { font: 600 25px var(--display); fill: #4e4b62; }
+.kart .mast-rule { stroke: #c9c7d1; stroke-width: 1.5; }
+.kart .read-progress { stroke: #9781e5; stroke-width: 4; }
+.kart .layer-label { font: 760 82px var(--display); letter-spacing: -4.5px; }
+.kart .page-title { font: 760 132px var(--display); letter-spacing: -7px; }
+.kart .model-name { font: 690 56px var(--display); letter-spacing: -2.5px; }
+.kart .other-name { font: 650 48px var(--display); letter-spacing: -1.7px; }
+.kart .maker { font-size: 29px; fill: #363343; }
+.kart .hub-name { font: 680 57px var(--display); letter-spacing: -2.4px; fill: white; }
+.kart .client-name { font: 650 36px var(--display); letter-spacing: -1.1px; }
+.kart .micro { font: 550 31px var(--deck-font-body); fill: #545366; }
+.kart .repo-name { font: 31px Menlo, monospace; }
+.kart .section-label { font: 700 65px var(--display); letter-spacing: -3.4px; }
+.kart .example-name { font: 640 46px var(--display); letter-spacing: -1.6px; }
+.kart .grill-brand { font: 700 53px var(--deck-font-body); letter-spacing: -1.8px; fill: #a8400f; }
+.kart .los-name { font: 700 150px var(--deck-font-body); letter-spacing: -7.5px; fill: #36363d; }
+.guide-action rect { fill: #1d4e89; }
+.guide-action:hover rect, .guide-action:focus-visible rect { fill: #173f70; }
+.guide-action text { font: 600 31px var(--deck-font-body); fill: white; }
+.guide-action:focus-visible { outline: 4px solid #1d4e89; outline-offset: 6px; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .deck-slide:not([data-hidden]) .wire {
+    stroke-dasharray: 1;
+    animation: draw-wire .55s ease-out both;
+  }
+  @keyframes draw-wire { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+html[data-variant="rull"] { overflow-x: hidden; }
+[data-variant="rull"] body { background: white; }
+.scroll-track { height: calc(var(--kapitler) * 100vh); height: calc(var(--kapitler) * 100dvh); }
+.sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding-bottom: 50px;
+}
+.scroll-nav {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 1px solid #ccd5e3;
+  border-radius: 22px;
+  background: #fff;
+}
+.scroll-nav button {
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  font: 500 clamp(12px,1vw,16px) var(--deck-font-body);
+  color: #33435d;
+  padding: 7px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.scroll-nav button[aria-current] { background: #e4eafa; color: #23355c; }
+.scroll-nav button:focus-visible { outline: 2px solid #355da1; }
+@media (max-width: 560px) {
+  .scroll-nav { width: max-content; max-width: 96vw; gap: 0; flex-wrap: wrap; }
+  .scroll-nav button { padding: 6px; }
+}

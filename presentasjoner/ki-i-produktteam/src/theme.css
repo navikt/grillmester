@@ -1,0 +1,63 @@
+/*
+ * The deck's theme. The engine reads the --deck-* tokens it has defaults
+ * for (tokens.css in lysark); the slides also use the tokens below.
+ * :root is paper, which the PDF uses. Night and day are for the stage.
+ * Sizes are pixels on the 1920 × 1080 stage.
+ *
+ * Colour means the same thing everywhere: --deck-fg is people,
+ * --deck-accent is agents, --deck-risk is what went wrong, and
+ * --deck-shared is what the team does together.
+ */
+:root {
+  --deck-bg: #ffffff;
+  --deck-fg: #18202b;
+  --deck-muted: #535d6b;
+  --deck-accent: #1f5fbf;
+  --deck-risk: #b4361d;
+  --deck-shared: #0f766e;
+  --deck-grid: rgb(24 32 43 / 7%);
+  /* The film's own background, so its window never flashes white. */
+  --deck-embed-bg: #0b1320;
+  /* A person: head and shoulders, used as a mask. */
+  --deck-figure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Ccircle cx='13' cy='7' r='6.5'/%3E%3Cpath d='M1 30v-2a12 11 0 0 1 24 0v2z'/%3E%3C/svg%3E");
+
+  --deck-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --deck-size-display: 180px;
+  --deck-size-title: 96px;
+  --deck-size-lead: 52px;
+  --deck-size-body: 44px;
+  --deck-line-height-tight: 1.04;
+  --deck-tracking-display: -0.025em;
+}
+
+/* Slides change with a plain fade. */
+:root {
+  --deck-slide-out: 250ms;
+  --deck-slide-in: 250ms;
+  --deck-slide-delay: 0ms;
+  --deck-slide-shift: 0px;
+}
+
+/* Night, the default on the stage: deep blue, warm white and amber. */
+:root[data-deck-style="natt"] {
+  --deck-bg: #0b1320;
+  --deck-fg: #f4f1ea;
+  --deck-muted: #bdc7d5;
+  --deck-accent: #ffc94d;
+  --deck-risk: #ff7a66;
+  --deck-shared: #6ee7c8;
+  --deck-grid: rgb(244 241 234 / 6%);
+  --deck-letterbox: #060a12;
+  --deck-color-scheme: dark;
+}
+
+/* Day: warm white. */
+:root[data-deck-style="dag"] {
+  --deck-bg: #fbf8f0;
+  --deck-fg: #18202b;
+  --deck-muted: #59606d;
+  --deck-accent: #b45309;
+  --deck-risk: #b4361d;
+  --deck-shared: #0f766e;
+  --deck-grid: rgb(24 32 43 / 6%);
+}

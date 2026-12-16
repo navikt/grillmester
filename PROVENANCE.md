@@ -568,6 +568,26 @@ Reviewed SHA-256 digests:
 - `grillmester-hero.jpg`: `4699ba58533d68d088e5767aaad10390991f43810aeb6fb5799e665c750daffb`
 - `grillmester-avatar.png`: `25fedb436679b5dcd5b7d79741ea61d93e73f9ad6577a8ed85d6ce499fe2122b`
 
+## Presentations
+
+The talks in `presentasjoner/` are original material by the maintainers. They
+are built with `@navikt/lysark` from `navikt/lysark` (MIT License), which is
+installed from GitHub Packages and not copied into this repository.
+
+- `presentasjoner/ki-i-produktteam/src/assets/grillmester.jpg` is the reviewed
+  `docs/assets/grillmester-hero.jpg`, with the same digest.
+- `presentasjoner/design-og-ki/bilder/grillmester-utsnitt.jpg` is a crop of
+  the same artwork.
+- The illustrations `mac.webp`, `repo.webp`, `skills.webp` and
+  `mac-og-sandbox.jpg` in `presentasjoner/design-og-ki/bilder/` were chosen
+  by the maintainers for the talk. How they were made is not recorded.
+- The model and client logos in `presentasjoner/design-og-ki/bilder/*.svg`
+  come from LobeHub Icons under the MIT License. The notice is in
+  `presentasjoner/design-og-ki/bilder/IKONLISENS.txt`. The marks belong to
+  their owners and only name their products.
+- Bricolage Grotesque in `presentasjoner/design-og-ki/src/skrift/` is under
+  the SIL Open Font License 1.1, with the license in `OFL.txt` next to it.
+
 ## Third-party lineage
 
 Several pilot skills were originally copied or adapted from
