@@ -446,6 +446,14 @@ material. The new name is outside the naming scope of #56, so the review in #151
 covers the name `los`. The rights journal binds the renamed content, the content lock
 and this provenance record while preserving the underlying decision in #56.
 
+PR [#155](https://github.com/navikt/grillmester/pull/155) reviews the talks in
+`presentasjoner/`, which are recorded under Presentations below. They are
+original material by the maintainers. Their third-party material is the
+LobeHub Icons logos under the MIT License and the Bricolage Grotesque font under
+the SIL Open Font License 1.1. Nothing in the Hovmester-imported rights scope
+changes. The rights journal binds this provenance record while preserving the
+underlying decision in #56.
+
 Imported skills:
 
 - `accessibility-review`, `produktledelse`, `dulting`; `okr`, `team-status` and
